@@ -18,7 +18,8 @@ How-To Guides:
 tbd
 
 Find here the status from the continuous integration (CI) platform:
-tbd
+
+https://travis-ci.org/ZuInnoTe/hadoopoffice/
 
 
 Find here some [[release notes]].
