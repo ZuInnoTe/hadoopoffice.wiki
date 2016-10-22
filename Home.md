@@ -6,7 +6,7 @@ It is currently in development and no official version has been released.
 
 It will contain the following components:
 
-* Hadoop File Format to enable any MapReduce/Tez/Spark application to rows containing data from Office documents from files in HDFS
+* [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to rows containing data from Office documents from files in HDFS
 * Hive Serde for making rows containing data from Office documents available in Hive to be queried using SQL
 * Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
 
