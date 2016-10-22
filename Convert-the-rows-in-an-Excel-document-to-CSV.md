@@ -1,4 +1,4 @@
-This is a MapReduce application demonstrating some of the capabilities of the hadoopoffice library. It takes as input a set of files in Excel format (*.xls,*.xlsx) on HDFS containing. As output it converts them to a CSV file / sheet It has successfully been tested with the Cloudera Quickstart VM 5.5, but other Hadoop distributions should work equally well.
+This is a MapReduce application demonstrating some of the capabilities of the hadoopoffice library. It takes as input a set of files in Excel format (*.xls,*.xlsx) on HDFS containing. As output it converts them to a [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file / sheet It has successfully been tested with the Cloudera Quickstart VM 5.5, but other Hadoop distributions should work equally well.
 
 # Getting an example Excel document
 You can create yourself an Excel document in LibreOffice or Microsoft Excel. Alternatively, you can download an Excel document that is used for unit testing of hadoopoffice library by executing the following command:
