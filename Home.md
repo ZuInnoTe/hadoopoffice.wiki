@@ -11,11 +11,10 @@ It will contain the following components:
 * Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
 
 Supported formats:
-
-tbd
+* MS Excel (*.xls, *.xlsx) based on parsers of [Apache POI](https://poi.apache.org/)
 
 How-To Guides:
-tbd
+* [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
 
