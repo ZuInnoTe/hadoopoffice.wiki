@@ -3,7 +3,7 @@ This is a MapReduce application demonstrating some of the capabilities of the ha
 # Getting an example Excel document
 You can create yourself an Excel document in LibreOffice or Microsoft Excel. Alternatively, you can download an Excel document that is used for unit testing of hadoopoffice library by executing the following command:
 
-wget https://github.com/ZuInnoTe/hadoopoffice/blob/master/fileformat/src/test/resources/excel2013test.xlsx?raw=true
+wget https://github.com/ZuInnoTe/hadoopoffice/raw/master/fileformat/src/test/resources/excel2013test.xlsx
 
 You can put it on your HDFS cluster by executing the following commands:
 
