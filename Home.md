@@ -14,6 +14,7 @@ Supported formats:
 * MS Excel (*.xls, *.xlsx) based on parsers of [Apache POI](https://poi.apache.org/)
 
 How-To Guides:
+* [[Convert the rows in an Excel document to CSV]]
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
