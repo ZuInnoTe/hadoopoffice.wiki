@@ -32,7 +32,7 @@ hadoop fs -rm -R /user/cloudera/office/output
 
 Execute the following command
 
-hadoop jar ./build/libs/example-hcl-mr-bitcoinblock-0.1.0.jar org.zuinnote.hadoop.bitcoin.example.driver.BitcoinBlockCounterDriver /user/cloudera/office/excel/input /user/cloudera/office/output
+hadoop jar ./build/libs/example-ho-mr-excelinput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.ExcelRowDriver /user/cloudera/office/excel/input /user/cloudera/office/output
 
 After the map/reduce job has completed, you find the result (ie the Excel input file converted into a CSV output file) in /user/cloudera/office/output. You can display it using the following command:
 
