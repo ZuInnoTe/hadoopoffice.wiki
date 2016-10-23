@@ -2,5 +2,5 @@ Usually Office files are small, ie several magnitudes smaller as default HDFS bl
 
 The files within a Hadoop Archive can be accessed transparently by any Hadoop application (including Spark, TEZ or Hive):
 
-Instead of providing the HDFS URL, such as hdfs:/user/office/, you need simply to provide a HAR URL hdfs:/user/office/MyOfficeDocuments.har/
+Instead of providing the HDFS URL, such as hdfs:/user/office/, you need simply to provide a HAR URL har:/user/office/MyOfficeDocuments.har/
 
