@@ -1,4 +1,4 @@
-Usually Office files are small, ie several magnitudes smaller as default HDFS blocksize ( < 128M). Hence, you may face performance penalties when processing in a cluster due to the number of requests to the Namenode. Luckily, there is already since several Hadoop versions a solution to the problems: [Hadoop Archives (HAR)](https://hadoop.apache.org/docs/current/hadoop-archives/HadoopArchives.html). These archives do not compress files, but combine them into a single file. 
+Usually Office files are small, ie several magnitudes smaller than the default HDFS blocksize ( < 128M). Hence, you may face performance penalties when processing in a cluster due to the number of requests to the Namenode. Luckily, there is already since several Hadoop versions a solution to the problems: [Hadoop Archives (HAR)](https://hadoop.apache.org/docs/current/hadoop-archives/HadoopArchives.html). These archives do not compress files, but combine them into a single file. 
 
 The files within a Hadoop Archive can be accessed transparently by any Hadoop application (including Spark, TEZ or Hive):
 
