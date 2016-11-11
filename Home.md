@@ -22,8 +22,6 @@ Find here the status from the continuous integration (CI) platform:
 https://travis-ci.org/ZuInnoTe/hadoopoffice/
 
 Find here the status from the static code analyzer platform:
-
-    https://sonarqube.com/dashboard?id=ZuInnoTe%3Ahadoopoffice
-
+* https://sonarqube.com/dashboard?id=ZuInnoTe%3Ahadoopoffice
 
 Find here some [[release notes]].
