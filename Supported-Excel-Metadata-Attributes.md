@@ -37,7 +37,7 @@ The following properties are supported for the old Excel format.
 * hadoopoffice.write.metadata.lastprinted (date)
 * hadoopoffice.write.metadata.lastsavedatetime (date)
 * hadoopoffice.write.metadata.pagecount (int)
-* hadoopoffice.write.metadata.revnumber
+* hadoopoffice.write.metadata.revnumber (int)
 * hadoopoffice.write.metadata.security (int)
 * hadoopoffice.write.metadata.subject
 * hadoopoffice.write.metadata.template
