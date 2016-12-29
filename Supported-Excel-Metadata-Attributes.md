@@ -15,7 +15,7 @@ The following core properties are supported.
 * hadoopoffice.write.metadata.lastmodifiedbyuser
 * hadoopoffice.write.metadata.lastprinted (date)
 * hadoopoffice.write.metadata.modified (date)
-* hadoopoffice.write.metadata.revision
+* hadoopoffice.write.metadata.revision (int)
 * hadoopoffice.write.metadata.subject
 * hadoopoffice.write.metadata.title
 
