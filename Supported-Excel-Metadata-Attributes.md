@@ -12,9 +12,9 @@ The following core properties are supported.
 * hadoopoffice.write.metadata.description
 * hadoopoffice.write.metadata.identifier
 * hhadoopoffice.write.metadata.keywords
-* hadoopoffice.write.metadata.lastmodifiedbyuser (date)
+* hadoopoffice.write.metadata.lastmodifiedbyuser
 * hadoopoffice.write.metadata.lastprinted (date)
-* hadoopoffice.write.metadata.modified
+* hadoopoffice.write.metadata.modified (date)
 * hadoopoffice.write.metadata.revision
 * hadoopoffice.write.metadata.subject
 * hadoopoffice.write.metadata.title
