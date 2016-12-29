@@ -21,7 +21,7 @@ The following core properties are supported.
 * hadoopoffice.read.filter.metadata.subject
 * hadoopoffice.read.filter.metadata.title
 
-Please note that all types are String although they may have been converted from other types, such as date. Any date is converted using the [Date.toString()](http://docs.oracle.com/javase/7/docs/api/java/util/Date.html#toString()) method. This means they have the format "dow mon dd hh:mm:ss zzz yyyy", for example, "Mon Jan 01 12:00:00 GMT 2016".
+Please note that all types are String although they may have been converted from other types, such as date. Any date is converted using the [Date.toString()](http://docs.oracle.com/javase/7/docs/api/java/util/Date.html#toString()) method. This means they have the format "hh:mm:ss z dd.MM.yyyy", for example, "12:00:00 GMT 01.01.2016".
 
 
 ## Custom properties
