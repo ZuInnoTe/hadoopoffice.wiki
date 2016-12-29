@@ -19,7 +19,7 @@ The following core properties are supported.
 * hadoopoffice.write.metadata.subject
 * hadoopoffice.write.metadata.title
 
-Please note that all dates need to correspond to the following pattern: "hh:mm:ss z dd.MM.yyyy", for example, "12:00:00 GMT 01.01.2016".
+Please note that all dates need to correspond to the following pattern: "hh:mm:ss dd.MM.yyyy", for example, "12:00:00 01.01.2016".
 
 ## Custom Properties
 You can define any type of custom property. For example, hadoopoffice.write.metadata.custom.mycustomproperty will create a custom property "mycustomproperty" in the Excel document. Each value of this property is interpreted as String.
@@ -44,4 +44,4 @@ The following properties are supported for the old Excel format.
 * hadoopoffice.write.metadata.title
 * hadoopoffice.write.metadata.wordcount (int)
 
-Please note that all dates need to correspond to the following pattern: "hh:mm:ss z dd.MM.yyyy", for example, "12:00:00 GMT 01.01.2016". Integers and long can only accept Strings containing integer/long.
+Please note that all dates need to correspond to the following pattern: "hh:mm:ss dd.MM.yyyy", for example, "12:00:00 01.01.2016". Integers and long can only accept Strings containing integer/long.
