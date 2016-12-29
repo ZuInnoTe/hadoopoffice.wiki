@@ -60,7 +60,7 @@ Note that certain JDKs require optional extensions for best security (e.g. for O
 * [[Cryptography algorithms for MS Excel]]
 
 You can use the following options to encrypt a document. The support depends on the corresponding Writer.
-* hadoopoffice.write.security.crypt.password: use password to encrypt the document. Note: There is no security check of strongness of password. This is up to the application developer.
+* hadoopoffice.write.security.crypt.password: use password to encrypt the document. Note: There is no security check of strongness of password. This is up to the application developer. See [Wikipedia](https://en.wikipedia.org/wiki/Password#Choosing_a_secure_and_memorable_password) and other sources for strong passwords.
 * hadoopoffice.write.security.crypt.encrypt.algorithm: use the following algorithm to encrypt. Note that some writers do not support all algorithms and an exception will be thrown if the algorithm is not supported. See corresponding writer documentation for supported algorithms.
 * hadoopoffice.write.security.crypt.hash.algorithm: use the following algorithm to hash. Note that some writers do not support all algorithms and an exception will be thrown if the algorithm is not supported. See corresponding writer documentation for supported algorithms.
 * hadoopoffice.write.security.crypt.encrypt.mode: use the following mode to encrypt. Note that some writers do not support all modes and an exception will be thrown if the mode is not supported. See corresponding writer documentation for supported algorithms.
