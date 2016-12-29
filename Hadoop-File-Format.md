@@ -31,7 +31,7 @@ The following configuration options for reading exist.
 * "hadoopoffice.read.linkedworkbooks". True if linked workbooks should be read. False if not. Note: linked workbooks must be in the same folder as the main document. Default: false
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
 ### Metadata Filter
-You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format.
+You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format (see [[Excel Metadata Filter]]).
 *  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
 
 ### Security
@@ -55,7 +55,7 @@ The following configuration options for writing exist.
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
 ### Metadata
 You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
-* hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author) will be handed over to the corresponding writer. See writer documentation which properties are supported.
+* hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author) will be handed over to the corresponding writer. See writer documentation which properties are supported. See [[Supported Excel Metadata Attributes]].
 
 ### Security
 Note that certain JDKs require optional extensions for best security (e.g. for Oracle JDK the [Java Cryptography Extension](https://en.wikipedia.org/wiki/Java_Cryptography_Extension)). Please also think about hard disk encryption to avoid leakage of decrypted temporary files. Find here:
