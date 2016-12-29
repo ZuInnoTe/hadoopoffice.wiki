@@ -30,6 +30,7 @@ The following configuration options for reading exist.
 * "hadoopoffice.read.locale.bcp47". Locale (in [BCP47](https://tools.ietf.org/html/bcp47) format) of the document to be used for evaluating fields (e.g. numeric or date fields). Default "", which means that the system locale is used.
 * "hadoopoffice.read.linkedworkbooks". True if linked workbooks should be read. False if not. Note: linked workbooks must be in the same folder as the main document. Default: false
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
+
 ### Metadata Filter
 You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format (see [[Excel Metadata Filter]]).
 *  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
@@ -53,6 +54,7 @@ The following configuration options for writing exist.
 * "hadoopoffice.write.comment.author": Default author for comments
 * "hadoopoffice.write.comment.width": Default comment width (in columns)
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
+
 ### Metadata
 You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
 * hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author of the .xls fileformat) will be handed over to the corresponding writer. See writer documentation which properties are supported. See [[Supported Excel Metadata Attributes]].
