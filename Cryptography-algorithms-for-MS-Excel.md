@@ -1,8 +1,14 @@
-Find here information which cryptography algorithms are supported for MS Excel. Note that you should use an in-depth analysis which security algorithms are suitable. Excel supports a lot of algorithms which are not secure, such as RC4, SHA1 or ECB. 
+Find here information which cryptography algorithms are supported for MS Excel. Note that you should use an in-depth analysis which security algorithms are suitable. As such, hadoopoffice does not define a default configuration, such as agile-aes256-CBC-sha512, but you need to define value for each attribute explicitly. Excel supports a lot of algorithms which are not secure, such as RC4, SHA1 or ECB. 
 
 Additionally, please think about secure passwords, otherwise any encryption of office document will be useless.
 
 # OOXML (.xlsx)
+## Encryption mode
+* "agile" (recommended by Apache POI)
+* "cryptoAPI"
+* "standard"
+* "binaryRC4"
+
 ## Encryption
 * "aes256"
 * "aes192"
@@ -13,6 +19,11 @@ Additionally, please think about secure passwords, otherwise any encryption of o
 * "des"
 * "rc4"
 * "rc2"
+
+## ChainMode
+* "cbc"
+* "cfb"
+* "ecb"
 
 ## Hashing
 * "sha512"
