@@ -5,8 +5,8 @@ This page describes which metadata attributes are supported for writing an Excel
 The following core properties are supported for writing:
 The following core properties are supported. 
 * hadoopoffice.write.metadata.category
-* hadoopoffice.write.metadata..contentstatus
-* hadoopoffice.write.metadata..contenttype
+* hadoopoffice.write.metadata.contentstatus
+* hadoopoffice.write.metadata.contenttype
 * hadoopoffice.write.metadata.created (date)
 * hadoopoffice.write.metadata.creator
 * hadoopoffice.write.metadata.description
