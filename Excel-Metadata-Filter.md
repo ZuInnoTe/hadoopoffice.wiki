@@ -17,7 +17,7 @@ The following core properties are supported.
 * hadoopoffice.read.filter.metadata.lastmodifiedbyuser (date)
 * hadoopoffice.read.filter.metadata.lastprinted (date)
 * hadoopoffice.read.filter.metadata.modified
-* hadoopoffice.read.filter.metadata.revision
+* hadoopoffice.read.filter.metadata.revision (int)
 * hadoopoffice.read.filter.metadata.subject
 * hadoopoffice.read.filter.metadata.title
 
