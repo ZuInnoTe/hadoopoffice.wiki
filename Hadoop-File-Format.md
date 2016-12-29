@@ -55,7 +55,7 @@ The following configuration options for writing exist.
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
 ### Metadata
 You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
-* hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author) will be handed over to the corresponding writer. See writer documentation which properties are supported. See [[Supported Excel Metadata Attributes]].
+* hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author of the .xls fileformat) will be handed over to the corresponding writer. See writer documentation which properties are supported. See [[Supported Excel Metadata Attributes]].
 
 ### Security
 Note that certain JDKs require optional extensions for best security (e.g. for Oracle JDK the [Java Cryptography Extension](https://en.wikipedia.org/wiki/Java_Cryptography_Extension)). Please also think about hard disk encryption to avoid leakage of decrypted temporary files. Find here:
