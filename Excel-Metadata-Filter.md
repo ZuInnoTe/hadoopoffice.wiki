@@ -25,7 +25,7 @@ Please note that all types are String although they may have been converted from
 
 
 ## Custom properties
-You can define any type of custom property. For example, hadoopoffice.read.filter.metadata.custom.mycustomproperty will be represented as the custom property "mycustomproperty" in the Excel document. Each value of this property is interpreted as String.
+You can define any filter on custom properties. For example, hadoopoffice.read.filter.metadata.custom.mycustomproperty will be represent a filter on custom property "mycustomproperty" in the Excel document. Each value of this property is interpreted as String.
 
 # Old Excel format (.xls)
 ## Matching
