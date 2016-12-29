@@ -19,7 +19,9 @@ gradle clean build publishToMavenLocal
 
 
 # Configure
-The following configuration options for reading exist:
+## Reading
+The following configuration options for reading exist.
+### General
 * "io.file.buffer.size": Size of io Buffer. Defaults to 64K
 * "hadoopoffice.read.mimeType" mime type of the office document. Default: "" (hadoopoffice tries to autodetect it). Alternatively:
   * "application/vnd.ms-excel" (.xls)
@@ -28,8 +30,18 @@ The following configuration options for reading exist:
 * "hadoopoffice.read.locale.bcp47". Locale (in [BCP47](https://tools.ietf.org/html/bcp47) format) of the document to be used for evaluating fields (e.g. numeric or date fields). Default "", which means that the system locale is used.
 * "hadoopoffice.read.linkedworkbooks". True if linked workbooks should be read. False if not. Note: linked workbooks must be in the same folder as the main document. Default: false
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
+### Metadata Filter
+You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format.
+*  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
 
-The following configuration options for writing exist:
+### Security
+You can read decrypt encrypted documents with the following options:
+* hadoopoffice.read.security.crypt.password: if set then hadoopoffice will try to decrypt the file
+* hadoopoffice.read.security.crypt.linkedworkbooks.*: if set then hadoopoffice will try to decrypt all the linked workbooks where a password has been specified. If no password is specified then it is assumed that the linked workbook is not encrypted. Example: Property key for file "linkedworkbook1.xlsx" is  "hadoopoffice.read.security.crypt.linkedworkbooks.linkedworkbook1.xslx". Value is the password. You must not include path or protocol information in the filename 
+
+## Writing
+The following configuration options for writing exist.
+### General 
 * hadoopoffice.write.mimeType: mime type of the document.
   * "application/vnd.ms-excel" (.xls)
   * Default: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" (.xlsx). Note you cannot write spreadsheets with linked workbooks in this Excel format at the moment due to a bug in Apache POI. All other options work perfectly fine.
@@ -39,9 +51,23 @@ The following configuration options for writing exist:
 * "hadoopoffice.write.comment.author": Default author for comments
 * "hadoopoffice.write.comment.width": Default comment width (in columns)
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
+### Metadata
+You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
+* hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author) will be handed over to the corresponding writer. See writer documentation which properties are supported.
+
+### Security
+You can use the following options to encrypt a document. The support depends on the corresponding Writer.
+* hadoopoffice.write.security.crypt.password: use password to encrypt the document. Note: There is no security check of strongness of password. This is up to the application developer.
+* hadoopoffice.write.security.crypt.encrypt.algorithm: use the following algorithm to encrypt. Note that some writers do not support all algorithms and an exception will be thrown if the algorithm is not supported. See corresponding writer documentation for supported algorithms.
+* hadoopoffice.write.security.crypt.hash.algorithm: use the following algorithm to hash. Note that some writers do not support all algorithms and an exception will be thrown if the algorithm is not supported. See corresponding writer documentation for supported algorithms.
+* hadoopoffice.write.security.crypt.encrypt.mode: use the following mode to encrypt. Note that some writers do not support all modes and an exception will be thrown if the mode is not supported. See corresponding writer documentation for supported algorithms.
+* hadoopoffice.write.security.crypt.chain.mode: use the following mode to chain. Note that some writers do not support all modes and an exception will be thrown if the mode is not supported. See corresponding writer documentation for supported algorithms.
+* hadoopoffice.write.security.crypt.linkedworkbooks.*: if set then hadoopoffice will try to decrypt all the linked workbooks where a password has been specified. If no password is specified then it is assumed that the linked workbook is not encrypted. Example: Property key for file "linkedworkbook1.xlsx" is  "hadoopoffice.read.security.crypt.linkedworkbooks.linkedworkbook1.xslx". Value is the password. You must not include path or protocol information in the filename 
 
 
+## Compressed documents
 Additionally, you may use Hadoop Compression during writing of office documents. 
 * "mapreduce.output.fileoutputformat.compress": Enable compression. True if yes, False if not. Default depends on your Hadoop system configuration
 * "mapreduce.output.fileoutputformat.compress.codec": Compression codec class. Default depends on your Hadoop system configuration. 
+
 During reading it is automatically detected if files are compressed.
