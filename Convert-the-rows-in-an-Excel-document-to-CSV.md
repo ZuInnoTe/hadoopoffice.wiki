@@ -32,10 +32,10 @@ hadoop fs -rm -R /user/cloudera/office/output
 
 Execute the following command
 
-hadoop jar ./build/libs/example-ho-mr-excelinput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.ExcelRowDriver /user/cloudera/office/excel/input /user/cloudera/office/output
+hadoop jar ./build/libs/example-ho-mr-excelinput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.Excel2CSVDriver /user/cloudera/office/excel/input /user/cloudera/office/output
 
 After the map/reduce job has completed, you find the result (ie the Excel input file converted into a CSV output file) in /user/cloudera/office/output. You can display it using the following command:
 
-hadoop fs -cat /user/cloudera/office/output/part-00000
+hadoop fs -cat /user/cloudera/office/output/part-r-00000
 
 Keep in mind that CSV requires that each row should have all the columns, which is not the case for Excel. Hence, you need to have an Excel sheet with all columns filled for each row or you need to make sure in your application that each row has all the columns. The example can be easily extended to fulfil this requirement. 
