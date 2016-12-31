@@ -32,7 +32,7 @@ hadoop fs -rm -R /user/cloudera/office/output
 
 Execute the following command
 
-hadoop jar ./build/libs/example-ho-mr-exceloutput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.CSV2ExcelDriver /user/cloudera/office/excel/input /user/cloudera/office/output
+hadoop jar ./build/libs/example-ho-mr-exceloutput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.CSV2ExcelDriver /user/cloudera/office/csv/input /user/cloudera/office/output
 
 After the map/reduce job has completed, you find the result (ie the CSV input file converted into a Excel output file) in /user/cloudera/office/output. You can download it from HDFS as follows and open it in Excel afterwards:
 
