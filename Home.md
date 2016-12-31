@@ -16,6 +16,7 @@ Supported formats:
 
 How-To Guides:
 * MapReduce: [[Convert the rows in an Excel document to CSV]]
+* MapReduce: [[Convert rows in CSV to an Excel document]]
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
