@@ -14,7 +14,7 @@ hadoop fs -put ./simplecsv.csv /user/cloudera/office/csv/input
 After it has been copied you are ready to use the example.
 
 # Building the example
-First you need to build and publish the [[Hadoop File Format]].
+Note the fileformat is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice) and you do NOT need to build and publish the [[Hadoop File Format]] anymore.
 
 Execute 
 
