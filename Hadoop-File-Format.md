@@ -16,6 +16,7 @@ gradle clean build publishToMavenLocal
 
 # Use
 * [[Convert the rows in an Excel document to CSV]]
+* [[Convert rows in CSV to an Excel document]]
 
 
 # Configure
