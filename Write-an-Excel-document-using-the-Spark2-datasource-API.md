@@ -10,7 +10,7 @@ git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
 
 You can build the application by changing to the directory hadoopoffice/examples/scala-spark2-excel-out-ds and using the following command:
 
-gradle clean build
+sbt clean +assembly
 
 # Running the example
 
