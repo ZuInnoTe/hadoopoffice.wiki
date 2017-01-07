@@ -14,7 +14,7 @@ hadoop fs -put ./excel2013test.xlsx /user/spark/office/excel/input
 After it has been copied you are ready to use the example.
 
 # Building the example
-Note the datasource is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice) and Spark-packages.
+Note the datasource is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice) and [Spark-packages](https://spark-packages.org/package/ZuInnoTe/spark-hadoopoffice-ds).
 
 Execute 
 
