@@ -2,7 +2,7 @@ This is a Spark2 datasource application demonstrating some of the capabilities o
 
 
 # Building the example
-Note the datasource is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice) and Spark-packages.
+Note the datasource is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice) and [Spark-packages](https://spark-packages.org/package/ZuInnoTe/spark-hadoopoffice-ds).
 
 Execute 
 
