@@ -17,6 +17,9 @@ Supported formats:
 How-To Guides:
 * MapReduce: [[Convert the rows in an Excel document to CSV]]
 * MapReduce: [[Convert rows in CSV to an Excel document]]
+* Spark: [[Read Excel document using Spark 1.x]]
+* Spark2 Datasource: [[Read an Excel document using the Spark2 datasource API]]
+* Spark2 Datasource: [[Write an Excel document using the Spark2 datasource API]]
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
