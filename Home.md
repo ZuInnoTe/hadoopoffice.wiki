@@ -9,7 +9,7 @@ It will contain the following components:
 * [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to rows containing data from Office documents from files in HDFS.  This format supports the original mapreduce api (mapred.\*) and the alternative mapreduce api (mapreduce.\*)
 * Hive Serde for making rows containing data from Office documents available in Hive to be queried using SQL
 * Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
-* Spark Datasource to use the HadoopOffice library via the Spark DataSource API
+* [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use the HadoopOffice library via the Spark DataSource API
 
 Supported formats:
 * MS Excel (*.xls, *.xlsx) based on parsers of [Apache POI](https://poi.apache.org/)
