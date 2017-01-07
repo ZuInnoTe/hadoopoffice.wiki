@@ -6,7 +6,7 @@ It is currently in development and no official version has been released.
 
 It will contain the following components:
 
-* [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to rows containing data from Office documents from files in HDFS
+* [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to rows containing data from Office documents from files in HDFS.  This format supports the original mapreduce api (mapred.*) and the alternative mapreduce api (mapreduce.*)
 * Hive Serde for making rows containing data from Office documents available in Hive to be queried using SQL
 * Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
 * Spark Datasource to use the HadoopOffice library via the Spark DataSource API
