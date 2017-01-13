@@ -29,4 +29,8 @@ Find here the status from the continuous integration (CI) platform:
 Find here the status from the static code analyzer platform:
 * https://sonarqube.com/dashboard?id=ZuInnoTe%3Ahadoopoffice
 
+Find [here the latest test results](https://zuinnote.github.io/hadoopoffice/tests/fileformat/tests-latest/tests/).
+
+Find [here the latest Javadocs](https://zuinnote.github.io/hadoopoffice/javadoc/fileformat/javadoc-latest/javadoc/).
+
 Find here some [[release notes]].
