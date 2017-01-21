@@ -12,7 +12,7 @@ git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
 
 You can build the application by changing to the directory hadoopoffice/fileformat and using the following command:
 
-./gradlew clean build publishToMavenLocal
+../gradlew clean build publishToMavenLocal
 
 # Use
 * [[Convert the rows in an Excel document to CSV]]
