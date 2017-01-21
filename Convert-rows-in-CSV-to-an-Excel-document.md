@@ -22,7 +22,7 @@ git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
 
 You can build the application by changing to the directory hadoopoffice/examples/mapreduce-exceloutput and using the following command:
 
-gradle clean build
+../gradlew clean build
 
 # Running the example
 
