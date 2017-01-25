@@ -33,4 +33,6 @@ Find [here the latest test results](https://zuinnote.github.io/hadoopoffice/test
 
 Find [here the latest Javadocs](https://zuinnote.github.io/hadoopoffice/javadoc/fileformat/javadoc-latest/javadoc/).
 
+Find here the [OpenHub report](https://www.openhub.net/p/hadoopoffice).
+
 Find here some [[release notes]].
