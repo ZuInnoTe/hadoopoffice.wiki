@@ -27,7 +27,8 @@ Find here the status from the continuous integration (CI) platform:
 * https://travis-ci.org/ZuInnoTe/hadoopoffice/
 
 Find here the status from the static code analyzer platform:
-* https://sonarqube.com/dashboard?id=ZuInnoTe%3Ahadoopoffice
+* Sonarqube: https://sonarqube.com/dashboard?id=ZuInnoTe%3Ahadoopoffice
+* Codacy (includes also Scala): https://www.codacy.com/app/jornfranke/hadoopoffice
 
 Find [here the latest test results](https://zuinnote.github.io/hadoopoffice/tests/fileformat/tests-latest/tests/test).
 
