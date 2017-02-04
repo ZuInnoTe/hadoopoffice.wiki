@@ -2,7 +2,7 @@ Welcome to the hadoopoffice wiki!
 
 hadoopoffice is a library for processing Office documents, such as ODF Spreadsheet, MS Excel Spreadsheet, DBase etc.,  on Hadoop and ecosystem components (e.g. Spark/Hive). The data in the documents can be combined with any data you have on Hadoop.
 
-It is currently in development and no official version has been released.
+An official version has been released and is available on Maven Central.
 
 It will contain the following components:
 
