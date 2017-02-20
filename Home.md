@@ -1,6 +1,6 @@
 Welcome to the hadoopoffice wiki!
 
-hadoopoffice is a library for processing Office documents, such as ODF Spreadsheet, MS Excel Spreadsheet, DBase etc.,  on Hadoop and ecosystem components (e.g. Spark/Hive). The data in the documents can be combined with any data you have on Hadoop.
+hadoopoffice is a library for processing Office documents, such as MS Excel Spreadsheet, on Hadoop and ecosystem components (e.g. Spark/Hive). The data in the documents can be combined with any data you have on Hadoop.
 
 It contains the following components:
 
