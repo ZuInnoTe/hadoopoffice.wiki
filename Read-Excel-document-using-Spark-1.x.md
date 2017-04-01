@@ -25,9 +25,13 @@ You can build the application by changing to the directory hadoopoffice/examples
 sbt clean +assembly
 
 # Running the example
+Make sure that the output directory is empty:
+hadoop fs -rm -R /user/spark/office/excel/output
 
 Execute the following command (please take care that you use spark-submit of Spark1)
 
-spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelIn ./example-ho-spark-scala-excelin.jar /user/spark/office/excel/input                                                                                                                                            
+spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelIn ./example-ho-spark-scala-excelin.jar /user/spark/office/excel/input /user/spark/office/excel/output                                                                                                                                          
 
-After the Spark1 job has been completed, you find in the output the cell address and the formatted cell content of each cell in the Excel file.
+After the Spark1 job has been completed, you can list the output by executing the following command
+
+hadoop fs -text /user/spark/office/excel/output/part-00000
