@@ -10,7 +10,7 @@ git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
 
 You can build the application by changing to the directory hadoopoffice/examples/scala-spark2-excel-out-ds and using the following command:
 
-sbt clean +assembly
+sbt clean +it:test +assembly
 
 # Running the example
 
@@ -19,8 +19,7 @@ hadoop fs -rm -R /user/spark/output
 
 Execute the following command (please take care that you use spark-submit of Spark2)
 
-spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelOutDataSource ./example-ho-spark-scala-ds-ex
-celout.jar /user/spark/output/                                                                                                                                
+spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelOutDataSource ./example-ho-spark-scala-ds-excelout.jar /user/spark/output/                                                                                                                                
 
 After the Spark2 job has been completed, you find the Excel file on HDFS. You can copy it to your local filesystem and open it in Excel or LibreOffice Calc using the following command:
 hadoop fs -copyToLocal /user/spark/output/part-m-00000.xlsx
