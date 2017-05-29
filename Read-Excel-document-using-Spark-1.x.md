@@ -35,3 +35,6 @@ spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelIn .
 After the Spark1 job has been completed, you can list the output by executing the following command
 
 hadoop fs -text /user/spark/office/excel/output/part-00000
+
+# Other features
+Find [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format) further configuration options of the HadoopOffice library, such as encryption, decryption, locale, meta data filter, linked workbooks and filtering by sheets.
