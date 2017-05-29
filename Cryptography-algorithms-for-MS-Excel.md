@@ -44,7 +44,7 @@ Currently, Apache POI supports signing of files, but it will be included in futu
 
 
 # Old Excel (.xls)
-Note: Encryption of old Excel files will be supported in future releases of hadoopoffice, once at least Apache POI 3.16 is available. Decryption of old Excel files is already available.
+Note: Encryption of old Excel files is supported since hadoopoffice 1.0.3, because it uses Apache POI 3.16.
 
 The old Excel format is outdated with respect to cryptography. It only supports RC4 encryption and no signing within the document. Hence, you need to specify only the password to encrypt.
 
