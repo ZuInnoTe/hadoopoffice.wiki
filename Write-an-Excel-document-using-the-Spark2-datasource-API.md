@@ -25,3 +25,6 @@ After the Spark2 job has been completed, you find the Excel file on HDFS. You ca
 hadoop fs -copyToLocal /user/spark/output/part-m-00000.xlsx
 
 The Excel files contains cell with numeric values, a formula adding up some cells and a comment.
+
+# Other features
+Find [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format) further configuration options of the HadoopOffice library, such as encryption, decryption, locale, meta data filter, linked workbooks and filtering by sheets.
