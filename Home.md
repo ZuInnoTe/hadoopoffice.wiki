@@ -5,14 +5,14 @@ hadoopoffice is a library for processing and writing Office documents, such as M
 It contains the following components:
 
 * [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to read rows containing data from Office documents from files in HDFS (or any other supported filesystem). Additionally, it supports writing of Office documents to HDFS (or any other supported file system). This format supports the original mapreduce api (mapred.\*) and the alternative mapreduce api (mapreduce.\*)
-* [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use the HadoopOffice library via the Spark DataSource API
+* [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use (read/write) the HadoopOffice library via the Spark DataSource API
 
 In the future we will add further components:
 * Hive Serde for making rows containing data from Office documents available in Hive to be queried using SQL
 * Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
 
 Supported formats:
-* MS Excel (*.xls, *.xlsx) based on parsers of [Apache POI](https://poi.apache.org/)
+* MS Excel (*.xls, *.xlsx) based on parsers and writers of [Apache POI](https://poi.apache.org/)
 
 How-To Guides:
 * MapReduce: [[Convert the rows in an Excel document to CSV]]
