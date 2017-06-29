@@ -61,6 +61,12 @@ The following configuration options for writing exist.
 You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
 * hadoopoffice.write.metadata.*: Write metadata properties of the document. All properties belonging to the base (e.g. hadoopoffice.write.metadata.author for author of the .xls fileformat) will be handed over to the corresponding writer. See writer documentation which properties are supported. See [[Supported Excel Metadata Attributes]].
 
+### Templates
+You can use templates (ie normal office documents) as input that are only updated when writing the office document. For example, you can create a diagram in an office spreadsheet and use this as template. During writing you update the data fields to which the diagram is referring and voila the spreadsheet has diagrams filled with data from your Big Data processing platform. Only available since version 1.0.4
+Options:
+* hadoopoffice.write.template.file: location of the template. Example: hdfs:///home/user/excel/template.xlsx
+* hadoopoffice.write.template.password: Optional, if template is encrypted the password of the template. 
+
 ### Security
 Note that certain JDKs require optional extensions for best security (e.g. for Oracle JDK the [Java Cryptography Extension](https://en.wikipedia.org/wiki/Java_Cryptography_Extension)). Please also think about hard disk encryption to avoid leakage of decrypted temporary files. Find here:
 * [[Cryptography algorithms for MS Excel]]
