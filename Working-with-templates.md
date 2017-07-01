@@ -1,6 +1,6 @@
 Imagine that you need, for example, integrate a lot of diagrams or complex formulas into a spreadsheet produced by the HadoopOffice library. We decided against integrating all these features into HadoopOffice, because this would mean a lot of development and testing effort. Additionally, the library will become itself very complex and difficult to use. Hence, the library supports only reading/writing of raw data.
 
-Instead we added a much better feature for you: templating.
+Instead we added a much better feature for you: templating (available as of version 1.0.4).
 
 The idea is simple. You design diagrams, complex formulas etc. in your spreadsheet program and save it as a normal document. Then you use this template as input when writing data in your Big Data job using the HadoopOffice library. In case of a diagram you would simply fill the cells to which the diagram is referring with data from your Big Data platform.
 
