@@ -33,6 +33,10 @@ The following configuration options for reading exist.
 * "hadoopoffice.read.linkedworkbooks". True if linked workbooks should be read. False if not. Note: linked workbooks must be in the same folder as the main document. Default: false
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
 
+### Low footprint mode
+Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we introduced in version 1.0.4 the low footprint mode that allows reading of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI event API (see also [Limitations of reading Excel files in low footprint mode]. The following configuration options exist:
+* "hadoopoffice.read.lowFootprint". True if low footprint reading should be used. False, if not. Default false
+
 ### Metadata Filter
 You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format (see [[Excel Metadata Filter]]).
 *  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
@@ -56,6 +60,12 @@ The following configuration options for writing exist.
 * "hadoopoffice.write.comment.author": Default author for comments
 * "hadoopoffice.write.comment.width": Default comment width (in columns)
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
+
+
+### Low footprint mode
+Spreadsheet files consume a lot of memory and CPU when writing them. Hence, we introduced in version 1.0.4 the low footprint mode that allows writing of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI SXSSF api. Only new Excel files (.xlsx) are supported in this mode. Formulas can be inserted, but will not be evaluated during writing. The following options exist:
+* "hadoopoffice.write.lowFootprint": True if Excel (.xlsx) files should be written in low footprint mode, false if not. Default false
+* "hadoopoffice.write.lowFootprint.cacherows": Number of rows to cache in-memory before flushing them to disk. Default: 1000
 
 ### Metadata
 You can write metadata of the document using the following options. Keep in mind that you need to check for each parser what metadata is supported.
