@@ -22,6 +22,7 @@ How-To Guides:
 * Spark2 Datasource: [[Write an Excel document using the Spark2 datasource API]]
 * [[Working with templates]] to include advanced Excel features, such as diagrams
 * [[Saving CPU/memory resources with low footprint mode]]
+* [[Encrypting your files]] for improved security
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
