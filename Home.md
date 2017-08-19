@@ -21,6 +21,7 @@ How-To Guides:
 * Spark2 Datasource: [[Read an Excel document using the Spark2 datasource API]]
 * Spark2 Datasource: [[Write an Excel document using the Spark2 datasource API]]
 * [[Working with templates]] to include advanced Excel features, such as diagrams
+* [[Saving CPU/memory resources with low footprint mode]]
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
 
 Find here the status from the continuous integration (CI) platform:
