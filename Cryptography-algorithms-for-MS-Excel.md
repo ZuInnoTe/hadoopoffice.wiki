@@ -54,4 +54,4 @@ You are of course free to encrypt it more securely and sign it. However, you nee
 Write-protected files are encrypted documents in Excel with the password "VelvetSweatshop".
 
 # Further reading
-See the [http://poi.apache.org/encryption.html](Apache POI) web site.
+See the [Apache POI](http://poi.apache.org/encryption.html) web site.
