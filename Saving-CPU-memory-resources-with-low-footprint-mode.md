@@ -3,6 +3,7 @@ Processing (reading/writing) Excel files requires a lot of CPU and memory, becau
 Hence, we provide in version 1.0.4 the low footprint mode for Excel files (based on the event and streaming APIs of Apache POI). Simply define the following options:
 * reading: hadoopoffice.read.lowFootprint - set it to true (old and new Excel files)
 * writing: hadoopoffice.write.lowFootprint - set it to true (only new Excel files)
+ * Optionally for writing: hadoopoffice.write.lowFootprint.cacherows which defined how many rows should be cached in-memory before flushing to disk (temporary local files not HDFS): 1000
 
 No other changes are required!
 
