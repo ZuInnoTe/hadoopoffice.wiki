@@ -129,13 +129,17 @@ You can configure then the following options:
 Note this feature requires JDK8.
 
 ### Security: Digital signatures
-As of version 1.1.0 the HadoopOffice library supports signing of office documents with a digital cryptographic signautre. Currently Excel files in new Excel format (.xlsx) are supported (find more information [here](https://poi.apache.org/encryption.html)).
+As of version 1.1.0 the HadoopOffice library supports signing of office documents with a digital cryptographic signautre. Currently Excel files in new Excel format (.xlsx) are supported (find more information [here](https://poi.apache.org/encryption.html)). Find here:
+* [[Signature algorithms for MS Excel]]
 
 You simply configure by using the following options:
 * hadoopoffice.write.security.sign.keystore.file: file where the private key and certificate are stored for signing. Can be a local file or on HDFS
+* hadoopoffice.write.security.sign.hashalgorithm: hash algorithm to be used for the signature. See corresponding writer documentation for supported hash algorithms.
 * hadoopoffice.write.security.sign.keystore.type: format of the keystore file. Default: PKCS12
 hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
 hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
+
+Please ask your security expert on how to create a secure keystore with a good private key/certificate for signing. Additionally, please ask for a secure hash algorithm, e.g. use as a minimum SHA256, because SHA1/MD5 have been broken.
 
 Please note that you will need to add the following dependencies to your application to use this option:
 * org.bouncycastle:bcprov-ext-jdk15on:1.58
