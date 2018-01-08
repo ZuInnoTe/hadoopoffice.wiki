@@ -68,6 +68,8 @@ As of version 1.1.0 the HadoopOffice library supports verifying digital signatur
 You simply configure the following option:
 * hadoopoffice.read.security.sign.verifysignature, if true then the signature of the document will be verified. It throws an exception if the signature cannot be verified. Ignored if signature verification is not supported. Default: false
 
+Note that signature verification requires to read the full file and thus might have performance implications.
+
 Please note that you will need to add the following dependencies to your application to use this option:
 * org.bouncycastle:bcprov-ext-jdk15on:1.58
 * org.bouncycastle:bcpkix-jdk15on:1.58
@@ -139,12 +141,16 @@ You simply configure by using the following options:
 hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
 hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
 
+Important: Creating a signature in low footprint mode, but also in normal mode requires local temporary storage for the file. It is crucial that you configure correctly access to the tmp folder only for the user executing the job. This depends on your operating system (e.g. /tmp is by default writable for everyone, which is a security issue) and you should consult your security expert for this. The location of the tmp folder can additionally be modified by setting the global property: java.io.tmpdir
+
 Please ask your security expert on how to create a secure keystore with a good private key/certificate for signing. Additionally, please ask for a secure hash algorithm, e.g. use as a minimum SHA256, because SHA1/MD5 have been broken.
 
 Please note that you will need to add the following dependencies to your application to use this option:
 * org.bouncycastle:bcprov-ext-jdk15on:1.58
 * org.bouncycastle:bcpkix-jdk15on:1.58
 * org.apache.santuario:xmlsec:2.1.0
+
+Creating a signature requires local temporary space and may have impact on performance.
 
 ## Compressed documents
 Additionally, you may use Hadoop Compression during writing of office documents. 
