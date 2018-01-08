@@ -33,7 +33,7 @@ Find here the status from the static code analyzer platform:
 * Sonarqube: https://sonarcloud.io/dashboard?id=ZuInnoTe%3Ahadoopoffice
 * Codacy (includes also Scala): https://www.codacy.com/app/jornfranke/hadoopoffice
 
-Find [here the latest test results](https://zuinnote.github.io/hadoopoffice/tests/fileformat/tests-latest/tests/test).
+Find [here the latest test results](https://zuinnote.github.io/hadoopoffice/tests/fileformat/tests-latest/junit-platform/TEST-junit-jupiter.xml).
 
 Find [here the latest Javadocs](https://zuinnote.github.io/hadoopoffice/javadoc/fileformat/javadoc-latest/javadoc/).
 
