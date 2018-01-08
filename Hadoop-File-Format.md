@@ -134,7 +134,7 @@ As of version 1.1.0 the HadoopOffice library supports signing of office document
 
 You simply configure by using the following options:
 * hadoopoffice.write.security.sign.keystore.file: file where the private key and certificate are stored for signing. Can be a local file or on HDFS
-* hadoopoffice.write.security.sign.hashalgorithm: hash algorithm to be used for the signature. See corresponding writer documentation for supported hash algorithms.
+* hadoopoffice.write.security.sign.hash.algorithm: hash algorithm to be used for the signature. See corresponding writer documentation for supported hash algorithms.
 * hadoopoffice.write.security.sign.keystore.type: format of the keystore file. Default: PKCS12
 hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
 hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
