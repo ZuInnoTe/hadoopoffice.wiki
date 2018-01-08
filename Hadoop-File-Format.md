@@ -41,12 +41,37 @@ Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we i
 You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format (see [[Excel Metadata Filter]]).
 *  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
 
-### Security
+### Security: Encryption
 Please also think about hard disk encryption to avoid leakage of decrypted temporary files.
 
 You can read decrypt encrypted documents with the following options:
 * hadoopoffice.read.security.crypt.password: if set then hadoopoffice will try to decrypt the file
 * hadoopoffice.read.security.crypt.linkedworkbooks.*: if set then hadoopoffice will try to decrypt all the linked workbooks where a password has been specified. If no password is specified then it is assumed that the linked workbook is not encrypted. Example: Property key for file "linkedworkbook1.xlsx" is  "hadoopoffice.read.security.crypt.linkedworkbooks.linkedworkbook1.xslx". Value is the password. You must not include path or protocol information in the filename 
+
+Since version 1.1.0 you can use also store passwords encrypted in a keystore file and use the keystore file to access the encrypted passwords in your Hadoop job (done transparently by HadoopOffice).
+You can create a keystore with encrypted passwords using keytool (see [here](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html#keytool_option_importpassword) for more details):
+keytool -importpassword -alias filename.xlsx -storetype JCEKS -keystore keystore.jceks -storepassword keystorepassword
+
+You can use as an alias the filename or use any other custom alias, if needed. One keystore can contain multiple passwords for different files.
+
+You can configure then the following options:
+* hadoopoffice.read.security.crypt.credential.keystore.file: filename of the keystore containing the encrypted passwords. Can be stored on HDFS
+* hadoopoffice.read.security.crypt.credential.keystore.type: type of keystore. Default: JCEKS
+* hadoopoffice.read.security.crypt.credential.keystore.password: password of the keystore to decrypt passwords. Note this is not the password of the office document. 
+* hadoopoffice.read.security.crypt.credential.keystore.alias: alias under which the password for an office document can be found. Default: name of the document without the path. e.g. example.xlsx
+
+Note this feature requires JDK8.
+
+### Security: Digital signatures
+As of version 1.1.0 the HadoopOffice library supports verifying digital signatures of office documents. Currently Excel files in new Excel format (.xlsx) are supported (find more information [here](https://poi.apache.org/encryption.html)).
+
+You simply configure the following option:
+* hadoopoffice.read.security.sign.verifysignature, if true then the signature of the document will be verified. It throws an exception if the signature cannot be verified. Ignored if signature verification is not supported. Default: false
+
+Please note that you will need to add the following dependencies to your application to use this option:
+* org.bouncycastle:bcprov-ext-jdk15on:1.58
+* org.bouncycastle:bcpkix-jdk15on:1.58
+* org.apache.santuario:xmlsec:2.1.0
 
 ## Writing
 The following configuration options for writing exist.
@@ -77,7 +102,7 @@ Options:
 * hadoopoffice.write.template.file: location of the template. Example: hdfs:///home/user/excel/template.xlsx
 * hadoopoffice.write.template.password: Optional, if template is encrypted the password of the template. 
 
-### Security
+### Security: Encryption
 Note that certain JDKs require optional extensions for best security (e.g. for Oracle JDK the [Java Cryptography Extension](https://en.wikipedia.org/wiki/Java_Cryptography_Extension)). Please also think about hard disk encryption to avoid leakage of decrypted temporary files. Find here:
 * [[Cryptography algorithms for MS Excel]]
 
@@ -89,6 +114,33 @@ You can use the following options to encrypt a document. The support depends on 
 * hadoopoffice.write.security.crypt.chain.mode: use the following mode to chain. Note that some writers do not support all modes and an exception will be thrown if the mode is not supported. See corresponding writer documentation for supported algorithms.
 * hadoopoffice.write.security.crypt.linkedworkbooks.*: if set then hadoopoffice will try to decrypt all the linked workbooks where a password has been specified. If no password is specified then it is assumed that the linked workbook is not encrypted. Example: Property key for file "linkedworkbook1.xlsx" is  "hadoopoffice.read.security.crypt.linkedworkbooks.linkedworkbook1.xslx". Value is the password. You must not include path or protocol information in the filename 
 
+Since version 1.1.0 you can use also store passwords encrypted in a keystore file and use the keystore file to access the encrypted passwords in your Hadoop job (done transparently by HadoopOffice).
+You can create a keystore with encrypted passwords using keytool (see [here](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html#keytool_option_importpassword) for more details):
+keytool -importpassword -alias filename.xlsx -storetype JCEKS -keystore keystore.jceks -storepassword keystorepassword
+
+You can use as an alias the filename or use any other custom alias, if needed. One keystore can contain multiple passwords for different files.
+
+You can configure then the following options:
+* hadoopoffice.read.security.crypt.credential.keystore.file: filename of the keystore containing the encrypted passwords. Can be stored on HDFS
+* hadoopoffice.read.security.crypt.credential.keystore.type: type of keystore. Default: JCEKS
+* hadoopoffice.read.security.crypt.credential.keystore.password: password of the keystore to decrypt passwords. Note this is not the password of the office document. 
+* hadoopoffice.read.security.crypt.credential.keystore.alias: alias under which the password for an office document can be found. Default: name of the document without the path. e.g. example.xlsx
+
+Note this feature requires JDK8.
+
+### Security: Digital signatures
+As of version 1.1.0 the HadoopOffice library supports signing of office documents with a digital cryptographic signautre. Currently Excel files in new Excel format (.xlsx) are supported (find more information [here](https://poi.apache.org/encryption.html)).
+
+You simply configure by using the following options:
+* hadoopoffice.write.security.sign.keystore.file: file where the private key and certificate are stored for signing. Can be a local file or on HDFS
+* hadoopoffice.write.security.sign.keystore.type: format of the keystore file. Default: PKCS12
+hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
+hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
+
+Please note that you will need to add the following dependencies to your application to use this option:
+* org.bouncycastle:bcprov-ext-jdk15on:1.58
+* org.bouncycastle:bcpkix-jdk15on:1.58
+* org.apache.santuario:xmlsec:2.1.0
 
 ## Compressed documents
 Additionally, you may use Hadoop Compression during writing of office documents. 
