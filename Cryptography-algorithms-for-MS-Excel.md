@@ -42,30 +42,6 @@ Additionally, please think about secure passwords, otherwise any encryption of o
 ## Signing
 Since version 1.1.0 HadoopOffice supports signing of new Excel files (.xlsx). You can specify one of the following hash algorithms for the digital signature:
 
-# OOXML (.xlsx)
-## Encryption mode
-* "agile" (recommended by Apache POI)
-* "cryptoAPI"
-* "standard"
-* "binaryRC4"
-
-## Encryption
-* "aes256"
-* "aes192"
-* "aes128"
-* "rsa"
-* "des3_112"
-* "des3"
-* "des"
-* "rc4"
-* "rc2"
-
-## ChainMode
-* "cbc"
-* "cfb"
-* "ecb"
-
-## Hashing
 * "sha512"
 * "sha384"
 * "sha256"
