@@ -130,7 +130,7 @@ Note this feature requires JDK8.
 
 ### Security: Digital signatures
 As of version 1.1.0 the HadoopOffice library supports signing of office documents with a digital cryptographic signautre. Currently Excel files in new Excel format (.xlsx) are supported (find more information [here](https://poi.apache.org/encryption.html)). Find here:
-* [[Signature algorithms for MS Excel]]
+* [[Cryptography algorithms for MS Excel]]
 
 You simply configure by using the following options:
 * hadoopoffice.write.security.sign.keystore.file: file where the private key and certificate are stored for signing. Can be a local file or on HDFS
