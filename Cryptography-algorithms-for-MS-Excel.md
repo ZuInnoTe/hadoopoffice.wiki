@@ -55,6 +55,12 @@ Since version 1.1.0 HadoopOffice supports signing of new Excel files (.xlsx). Yo
 * "md2"
 * "none"
 
+The following [signature formats](https://poi.apache.org/apidocs/org/apache/poi/poifs/crypt/dsig/facets/SignatureFacet.html) will be used:
+* OOXML
+* KeyInfo
+* XAdES
+* Office2010
+
 
 # Old Excel (.xls)
 Note: Encryption of old Excel files is supported since hadoopoffice 1.0.3, because it uses Apache POI 3.16.
