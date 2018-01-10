@@ -19,3 +19,6 @@ To sign a document you need
 * hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
 
 The signature is stored within the file (for .xlsx) and thus you will not find a dedicated signature file.
+
+
+Further reading: https://poi.apache.org/encryption.html
