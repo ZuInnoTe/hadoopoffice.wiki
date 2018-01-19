@@ -1,4 +1,4 @@
-You can add a digital signature to your files to enable [non-repudiation](https://en.wikipedia.org/wiki/Non-repudiation), ie to prove and verify the origin of a document. Currently only new Excel files (.xlsx) are supporting.
+You can add a digital signature to your files to enable [non-repudiation](https://en.wikipedia.org/wiki/Non-repudiation), ie to prove and verify the origin of a document. Currently only new Excel files (.xlsx) are supported as of HadoopOffice 1.1.0.
 
 To enable verification during reading of excel files you have to set the option
 * hadoopoffice.read.security.sign.verifysignature to true
