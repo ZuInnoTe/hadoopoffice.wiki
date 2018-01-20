@@ -68,6 +68,15 @@ As of version 1.1.0 the HadoopOffice library supports verifying digital signatur
 You simply configure the following option:
 * hadoopoffice.read.security.sign.verifysignature, if true then the signature of the document will be verified. It throws an exception if the signature cannot be verified. Ignored if signature verification is not supported. Default: false
 
+Optionally you can use a truststore to establish a [certification chain](https://en.wikipedia.org/wiki/Chain_of_trust) by using the following options:
+* hadoopoffice.read.security.sign.truststore.file: location of keystore (either local, HDFS or any other Hadoop-supported filesystem)
+* hadoopoffice.read.security.sign.truststore.type truststore type. Default: JKS
+* hadoopoffice.read.security.sign.truststore.password truststore password
+
+
+
+Please note that you need to import the root and other certificates as part of the chain in the truststore, e.g. by using [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html#keytool_option_importcert).
+
 Note that signature verification requires to read the full file and thus might have performance implications.
 
 Please note that you will need to add the following dependencies to your application to use this option:
