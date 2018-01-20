@@ -5,7 +5,7 @@ To enable verification during reading of excel files you have to set the option
 
 and add some crypthography libraries (see [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#security-digital-signatures)). 
 
-If the signature cannot be verified then an Exception is thrown.
+If the signature cannot be verified then an Exception is thrown. Optionally you can define a truststore to establish a [certification chain](https://en.wikipedia.org/wiki/Chain_of_trust) (see [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#security-digital-signatures)).
 
 To sign a document you need
 1) A certificate in X509 format (e.g. .pfx or .p12)
