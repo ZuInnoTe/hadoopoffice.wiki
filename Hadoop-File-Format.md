@@ -73,6 +73,7 @@ Optionally you can use a truststore to establish a [certification chain](https:/
 * hadoopoffice.read.security.sign.truststore.type truststore type. Default: JKS
 * hadoopoffice.read.security.sign.truststore.password truststore password
 
+If a truststore is defined then it will be verified that the signature certificate is part of a certification chain to verify that the person signing the document is indeed the person it pretends to be. Note: This also imply that certification revocation lists are checked as part of the certificate. Depending which certification authority has signed the certificate you may need to open firewall traffic from all cluster node to the server hosting the certification revocation lists and/or define a proxy to be used by all JDKs on each node of the cluster.
 
 
 Please note that you need to import the root and other certificates as part of the chain in the truststore, e.g. by using [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html#keytool_option_importcert).
