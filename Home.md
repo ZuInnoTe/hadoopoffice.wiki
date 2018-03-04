@@ -30,6 +30,7 @@ How-To Guides:
 * [[Encrypting your files]] for improved security
 * [[Digital Signature for files]] to enable non-repudiation. 
 * [[Improve performance for processing a lot of small Office files with Hadoop Archives (HAR)]]
+* [[Convert spreadsheet cells to simple datatypes and vice versa]] (e.g. convert Excel cells to data as String, byte, short, BigDecimal and many more)
 
 Find here the status from the continuous integration (CI) platform:
 
