@@ -6,8 +6,8 @@ It contains the following components:
 
 * [[Hadoop File Format]] to enable any MapReduce/Tez/Spark application to read rows containing data from Office documents from files in HDFS (or any other supported filesystem). Additionally, it supports writing of Office documents to HDFS (or any other supported file system). This format supports the original mapreduce api (mapred.\*) and the alternative mapreduce api (mapreduce.\*)
 * [[Hive Serde]] to use [Hive](https://hive.apache.org/) and SQL queries to read/write Office documents from files in HDFS (or any other supported filesystem).
-* [[Flink DataSource/DataSink]] to use [Apache Flink](https://flink.apache.org/) to read/write Office documents.
-* [[Flink TableSource/TableSink]] to use the [Table API](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/table/tableApi.html) of Apache Flink to read/write Office documents using SQL.
+* [[Flink TableSource/TableSink]] to use the [Table API](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/table/tableApi.html) of Apache Flink to read/write Office documents using SQL (recommended for most of the Flink applications) 
+* [[Flink DataSource/DataSink]] to use [Apache Flink](https://flink.apache.org/) to read/write Office documents (recommended if you want to have more control, e.g. defining formulas in spreadsheets, comments etc.)
 * [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use (read/write) the HadoopOffice library via the Spark DataSource API
 
 In the future we will add further components:
