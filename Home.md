@@ -10,10 +10,6 @@ It contains the following components:
 * [[Flink DataSource/DataSink]] to use [Apache Flink](https://flink.apache.org/) to read/write Office documents (recommended if you want to have more control, e.g. defining formulas in spreadsheets, comments etc.)
 * [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use (read/write) the HadoopOffice library via the Spark DataSource API
 
-In the future we will add further components:
-* Hive Serde for making rows containing data from Office documents available in Hive to be queried using SQL
-* Hive UDF for providing additional metadata, such as comments, in Office documents in Hive
-
 Supported formats:
 * MS Excel (*.xls, *.xlsx) based on parsers and writers of [Apache POI](https://poi.apache.org/)
 
