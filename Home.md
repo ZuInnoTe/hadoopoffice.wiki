@@ -23,6 +23,8 @@ How-To Guides:
 * Spark: [[Read Excel document using Spark 1.x]]
 * Spark2 Datasource: [[Read an Excel document using the Spark2 datasource API]]
 * Spark2 Datasource: [[Write an Excel document using the Spark2 datasource API]]
+* [[Query and Write Excel documents using SQL in Apache Hive]]
+* [[Using Apache Flink to read/write Excel documents]]
 * [[Working with templates]] to include advanced Excel features, such as diagrams
 * [[Saving CPU/memory resources with low footprint mode]]
 * [[Encrypting your files]] for improved security
