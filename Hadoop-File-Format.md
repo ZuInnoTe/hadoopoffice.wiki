@@ -41,6 +41,13 @@ Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we i
 You can filter documents by metadata. if they do not match then the content of the document is ignored. For each metadata attribute it is supported to filter by a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) if you use the Excel format (see [[Excel Metadata Filter]]).
 *  "hadoopoffice.read.filter.metadata": filters documents according to metadata. For example, hadoopoffice.read.filter.metadata.author will filter by author and the filter defined as value. Filtering is done by the parser and it is recommended that it supports regular expression for filtering, but this is up to the parser!
 
+### Header
+You may optionally skip some rows of the first sheet or for all sheets. Furthermore, you may want to read a header for the first sheet or all of the sheets. You have the following options:
+* hadoopoffice.read.header.read: if true then the next row of the first sheet is interpreted as header and ignored for subsequent reads (you can get the header row content by calling reader.getOfficeReader().getCurrentParser().getHeader()). Default false
+* hadoopoffice.read.header.skipheaderinallsheets: if true then the next row in all sheet is interpreted as header and ignored. Default false.
+* hadoopoffice.read.sheet.skiplines.num: number of rows to be skipped of the first Excel sheet. Default: 0. Note: this applies before reading the header. E.g. if the header row is in the 5th line then you can skip the previous 4 lines.
+* hadoopoffice.read.sheet.skiplines.allsheets: skip  number of rows configured using the previous option in all sheets.
+
 ### Security: Encryption
 Please also think about hard disk encryption to avoid leakage of decrypted temporary files.
 
