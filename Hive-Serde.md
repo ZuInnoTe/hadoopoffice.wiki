@@ -50,7 +50,7 @@ You can then create a table containing Excel data as follows:
 use excel;
 ```
 
-Afterwards you need to define a schema of your Excelfile (note only primitive datatypes, such as boolean, int, byte, string, decimal, float, date etc. are supported). The schema describes the datatypes used in each cell of the Excel file. For instance, the create external table statement for [this file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) would be the following:
+Afterwards you need to define a schema of your Excelfile (note only primitive datatypes, such as boolean, int, byte, string, decimal, float, date etc. are supported). The schema describes the datatypes used in each cell of the Excel file. For instance, the create external table statement for [this file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) would be the following if the file is stored in '/user/office/files':
 
 ```
 create external table ExcelTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.serde.ExcelSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelRowFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("office.hive.decimalFormat"="DE","skip.header.line.count"="1", "hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
