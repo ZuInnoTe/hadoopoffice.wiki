@@ -2,7 +2,7 @@ This Hive Serde will be used to represent office documents, such as MS Excel, as
 
 The following Hive Serde is available
 * Excel
-  * ExcelSerde: Represent old and new Excel files (.xls, .xlsx) as tables in Hive
+  * ExcelSerde: Represent old and new Excel files (.xls, .xlsx) as tables in Hive. You can use it to read/write Excel data.
 
 
 # Build 
