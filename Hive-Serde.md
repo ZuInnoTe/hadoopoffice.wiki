@@ -38,7 +38,7 @@ You can define the following options for the HiveSerde:
 * "office.hive.write.header". Writes the column names of the Hive table as the first row of an Excel. Default: false
 * "office.hive.write.defaultSheetName". Default sheetname to which to write data. Default: "Sheet1".
 
-See the following sections on how options are defined.
+See the following usage sections on how options are defined.
 
 # Usage
 
