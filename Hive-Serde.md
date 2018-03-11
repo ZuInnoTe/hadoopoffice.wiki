@@ -40,47 +40,4 @@ See the following sections on how options are defined.
 
 # Usage
 
-You can create any database in Hive:
-```
-create database excel;
-```
-You can then create a table containing Excel data as follows:
-
-```
-use excel;
-```
-
-Afterwards you need to define a schema of your Excelfile (note only primitive datatypes, such as boolean, int, byte, string, decimal, float, date etc. are supported). The schema describes the datatypes used in each cell of the Excel file. For instance, the create external table statement for [this file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) would be the following if the file is stored in '/user/office/files':
-
-```
-create external table ExcelTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.serde.ExcelSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelRowFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("office.hive.decimalFormat"="DE","skip.header.line.count"="1", "hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
-```
-As you can see options are defined in the TBLPROPERTIES
-
-You can then execute some commands on the table:
-
-Show the schema:
-```
-describe ExcelTable;
-```
-
-Get number of rows
-```
-select count(*) from ExcelTable;
-```
-
-Display the first 10 rows
-```
-select * from ExcelTable LIMIT 10;
-```
-
-You can create a new Excel file by using [CTAS](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL#LanguageManualDDL-CreateTableAsSelect(CTAS)):
-```
-create external table ExcelOut ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.serde.ExcelSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelRowFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("office.hive.write.defaultSheetName"="FirstSheet","office.hive.write.header"="true", "hadoopoffice.write.mimeType"="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE")
-AS 
-select * from sourcetable;
-```
-
-In this example the source data is coming from sourcetable and the first row contains the header names in Hive.
-
-You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-excel.sql) in the example folder.
+* [[Query and Write Excel documents using SQL in Apache Hive]]
