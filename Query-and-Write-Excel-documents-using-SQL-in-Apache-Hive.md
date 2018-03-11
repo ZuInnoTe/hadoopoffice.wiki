@@ -2,7 +2,7 @@
 
 You have deployed the [[Hive Serde]].
 
-Optionally you can put the file [testsimple.xlsx](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) on HDFS in the folder /user/office/input.
+Optionally you can put the file [testsimple.xlsx](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) on HDFS in the folder /user/office/files.
 However, you can try it out with any of your files by adapting the commands below.
 
 # Usage
