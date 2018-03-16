@@ -1,4 +1,4 @@
-This is a Spark 1.x application demonstrating some of the capabilities of the hadoopoffice library. It takes as input a set of Excel files. As an output it prints the cell address and the formatted content of the cell. It has successfully been tested with the HDP Sandbox VM 2.5, but other Hadoop distributions should work equally well, if they support Spark. You will need at least Spark 1.5
+This is a Spark 1.x application demonstrating some of the capabilities of the hadoopoffice library. It takes as input a set of Excel files. It outputs them to a simple CSV file. It has successfully been tested with the HDP Sandbox VM 2.5, but other Hadoop distributions should work equally well, if they support Spark. You will need at least Spark 1.5
 
 # Getting an example Excel
 You can create yourself an Excel file in LibreOffice or Microsoft Excel. Alternatively, you can download an Excel file that is used for unit testing of hadoopoffice library by executing the following command:
