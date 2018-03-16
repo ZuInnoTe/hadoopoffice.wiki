@@ -17,6 +17,7 @@ How-To Guides:
 * MapReduce: [[Convert the rows in an Excel document to CSV]]
 * MapReduce: [[Convert rows in CSV to an Excel document]]
 * Spark: [[Read Excel document using Spark 1.x]]
+* Spark: [[Write Excel document using Spark 1.x]]
 * Spark2 Datasource: [[Read an Excel document using the Spark2 datasource API]]
 * Spark2 Datasource: [[Write an Excel document using the Spark2 datasource API]]
 * [[Query and Write Excel documents using SQL in Apache Hive]]
