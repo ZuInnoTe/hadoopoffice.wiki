@@ -27,6 +27,7 @@ sbt clean +it:test +assembly
 
 # Running the example
 Make sure that the output directory is empty:
+
 hadoop fs -rm -R /user/flink/office/excel/output
 
 Execute the following command:
