@@ -7,9 +7,9 @@ wget --no-check-certificate https://github.com/ZuInnoTe/hadoopoffice/raw/master/
 
 You can put it on your HDFS cluster by executing the following commands:
 
-hadoop fs -mkdir -p /user/cloudera/office/excel/input
+hadoop fs -mkdir -p /user/office/excel/input
 
-hadoop fs -put ./excel2013test.xlsx /user/cloudera/office/excel/input
+hadoop fs -put ./excel2013test.xlsx /user/office/excel/input
 
 After it has been copied you are ready to use the example.
 
@@ -28,15 +28,15 @@ You can build the application by changing to the directory hadoopoffice/examples
 
 Make sure that the output directory is clean:
 
-hadoop fs -rm -R /user/cloudera/office/output
+hadoop fs -rm -R /user/office/output
 
 Execute the following command
 
-hadoop jar ./build/libs/example-ho-mr-excelinput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.Excel2CSVDriver /user/cloudera/office/excel/input /user/cloudera/office/output
+hadoop jar ./build/libs/example-ho-mr-excelinput-0.1.0.jar org.zuinnote.hadoop.office.example.driver.Excel2CSVDriver /user/office/excel/input /user/office/output
 
 After the map/reduce job has completed, you find the result (ie the Excel input file converted into a CSV output file) in /user/cloudera/office/output. You can display it using the following command:
 
-hadoop fs -cat /user/cloudera/office/output/part-r-00000
+hadoop fs -cat /user/office/output/part-r-00000
 
 Keep in mind that CSV requires that each row should have all the columns, which is not the case for Excel. Hence, you need to have an Excel sheet with all columns filled for each row or you need to make sure in your application that each row has all the columns. The example can be easily extended to fulfil this requirement.
 
