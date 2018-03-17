@@ -26,6 +26,7 @@ sbt clean +it:test +assembly
 
 # Running the example
 Make sure that the output directory is empty:
+
 hadoop fs -rm -R /user/spark/office/excel/output
 
 Execute the following command (please take care that you use spark-submit of Spark1)
