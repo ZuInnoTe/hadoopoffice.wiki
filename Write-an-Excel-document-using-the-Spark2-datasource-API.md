@@ -15,6 +15,7 @@ sbt clean +it:test +assembly
 # Running the example
 
 Before you execute the example make sure that the output directory does not exist:
+
 hadoop fs -rm -R /user/spark/output
 
 Execute the following command (please take care that you use spark-submit of Spark2)
