@@ -6,11 +6,12 @@ You can create yourself an Excel file in LibreOffice or Microsoft Excel. Alterna
 wget --no-check-certificate https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/scala-flinkts-excel/src/it/resources/testsimple.xlsx?raw=true
 
 You can put it on your HDFS cluster by executing the following commands:
-
+```
 hadoop fs -mkdir -p /user/flink/office/excel/input
-
+```
+```
 hadoop fs -put ./testsimple.xlsx /user/flink/office/excel/input
-
+```
 After it has been copied you are ready to use the example.
 
 # Building the example
@@ -30,8 +31,9 @@ hadoop fs -rm -R /user/flink/office/excel/output
 
 Execute the following command:
 
-
+```
 flink run example-ho-flink-ts-scala-excel.jar --input hdfs://localhost:8020/user/flink/office/excel/input --output hdfs://localhost:8020/user/flink/office/excel/output/output.xlsx                                                                                                                                     
+```
 
 After the job finished you can download the Excel file and view it in LibreOffice, Excel or any other spreadsheet tool.
 
