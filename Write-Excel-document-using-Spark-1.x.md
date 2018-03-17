@@ -35,7 +35,7 @@ spark-submit --class org.zuinnote.spark.office.example.excel.SparkScalaExcelOut 
 
 After the Spark1 job has been completed, you can download the Excel file to your local filesystem and view it in Excel or LibreOffice
 
-hadoop fs -copyToLocal /user/spark/office/excel/output/part-00000.xlsx
+hadoop fs -copyToLocal /user/spark/office/excel/output/part-r-00000.xlsx
 
 # Other features
 Find [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format) further configuration options of the HadoopOffice library, such as encryption, decryption, locale, meta data filter, linked workbooks and filtering by sheets.
