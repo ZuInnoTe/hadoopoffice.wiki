@@ -13,6 +13,7 @@ All this functionality is realized by the [converter class for Excel](https://zu
   * Note: You need to specify the sheet name and the row in Excel for where these objects should be stored. The cell position is implicitly derived by the position of the object in the array. 
   * You may specify null in the input row which is converted.
 
-
+The converter requires you when you create it to specify the date locale to be used for conversion. Most of the time you need to specify Local.US, because even Excel versions for the non-US market store dates internally as US dates. However, sometimes dates are also stored as Strings and thus you may need to use other date locales.
+Another important aspect is that you need to specify the locale for converting decimal numbers. Depending on the country the decimal "point" can be a comma etc. Hence, to get correct decimal numbers you need to specify the right locale.
 
 The converter is used by the [[Hive Serde]], the [Flink TableSource/TableSink](https://github.com/ZuInnoTe/hadoopoffice/wiki/Flink-TableSource-TableSink), the [Flink DataSource/DataSink](https://github.com/ZuInnoTe/hadoopoffice/wiki/Flink-DataSource-DataSink) and the [Spark-HadoopOffice DataSource/DataSink](https://github.com/ZuInnoTe/spark-hadoopoffice-ds).  
