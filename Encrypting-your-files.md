@@ -10,4 +10,6 @@ Find here an example for options for encrypting files in new MS Excel format - p
 * hadoopoffice.write.security.crypt.encrypt.mode - agile
 * hadoopoffice.write.security.crypt.chain.mode - cbc
 
+If you use low footprint mode then temporary files are needed for creating the final encrypted file. These temporary files are encrypted with the same algorithms that you specified for the final files.
+
 
