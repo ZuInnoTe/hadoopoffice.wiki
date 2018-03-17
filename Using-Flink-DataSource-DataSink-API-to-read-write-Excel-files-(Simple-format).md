@@ -23,7 +23,7 @@ git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
 
 You can build the application by changing to the directory hadoopoffice/examples/scala-flinkds-excel-simple and using the following command:
 
-sbt clean +it:test +assembly
+../../gradlew clean build
 
 # Running the example
 Make sure that the output directory is empty:
