@@ -55,7 +55,7 @@ You can read decrypt encrypted documents with the following options:
 * hadoopoffice.read.security.crypt.password: if set then hadoopoffice will try to decrypt the file
 * hadoopoffice.read.security.crypt.linkedworkbooks.*: if set then hadoopoffice will try to decrypt all the linked workbooks where a password has been specified. If no password is specified then it is assumed that the linked workbook is not encrypted. Example: Property key for file "linkedworkbook1.xlsx" is  "hadoopoffice.read.security.crypt.linkedworkbooks.linkedworkbook1.xslx". Value is the password. You must not include path or protocol information in the filename 
 
-Since version 1.1.0 you can use also store passwords encrypted in a keystore file and use the keystore file to access the encrypted passwords in your Hadoop job (done transparently by HadoopOffice).
+Since version 1.1.0 you can also store passwords encrypted in a keystore file and use the keystore file to access the encrypted passwords in your Hadoop job (done transparently by HadoopOffice).
 You can create a keystore with encrypted passwords using keytool (see [here](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html#keytool_option_importpassword) for more details):
 keytool -importpassword -alias filename.xlsx -storetype JCEKS -keystore keystore.jceks -storepassword keystorepassword
 
