@@ -20,11 +20,11 @@ Optionally you can publish it locally if you modify it.
 ../gradlew publishToMavenLocal
 
 # Deploy
-After the build you will find the Serde in ./build/libs/hadoopoffice-hiveserde-1.1.0.jar
-It is assumed that you have build hadoopoffice-fileformat-1.1.0.jar 
+After the build you will find the Serde in ./build/libs/hadoopoffice-hiveserde-1.1.1.jar
+It is assumed that you have build hadoopoffice-fileformat-1.1.1.jar 
 Alternatively you can download both from the [release page](https://github.com/ZuInnoTe/hadoopoffice/releases).
 
-You need to put it into a local directory (e.g. /tmp/hadoopoffice-hiveserde-1.1.0.jar) together with the following dependencies described in this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql).
+You need to put it into a local directory (e.g. /tmp/hadoopoffice-hiveserde-1.1.1.jar) together with the following dependencies described in this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql).
 
 Then you need to start Hive and use the command add jar to make them available to your users, see this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql). Note the order in which you add them to Hive matters!
 
