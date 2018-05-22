@@ -140,10 +140,10 @@ keytool -importpassword -alias filename.xlsx -storetype JCEKS -keystore keystore
 You can use as an alias the filename or use any other custom alias, if needed. One keystore can contain multiple passwords for different files.
 
 You can configure then the following options:
-* hadoopoffice.read.security.crypt.credential.keystore.file: filename of the keystore containing the encrypted passwords. Can be stored on HDFS
-* hadoopoffice.read.security.crypt.credential.keystore.type: type of keystore. Default: JCEKS
-* hadoopoffice.read.security.crypt.credential.keystore.password: password of the keystore to decrypt passwords. Note this is not the password of the office document. 
-* hadoopoffice.read.security.crypt.credential.keystore.alias: alias under which the password for an office document can be found. Default: name of the document without the path. e.g. example.xlsx
+* hadoopoffice.write.security.crypt.credential.keystore.file: filename of the keystore containing the encrypted passwords. Can be stored on HDFS
+* hadoopoffice.write.security.crypt.credential.keystore.type: type of keystore. Default: JCEKS
+* hadoopoffice.write.security.crypt.credential.keystore.password: password of the keystore to decrypt passwords. Note this is not the password of the office document. 
+* hadoopoffice.write.security.crypt.credential.keystore.alias: alias under which the password for an office document can be found. Default: name of the document without the path. e.g. example.xlsx
 
 Note this feature requires JDK8.
 
