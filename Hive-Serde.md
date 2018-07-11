@@ -34,6 +34,9 @@ You can configure them alternatively using the [option hive.aux.jars.path](https
 You can define the following options for the HiveSerde:
 * [All options](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format) of the HadoopOffice library 
 * "office.hive.dateFormat" describes the date format to interpret dates using the [BCP47 notation](https://tools.ietf.org/html/bcp47). Note that even in non-US Excel versions Excel stores them most of the times internally in US format. Leave it empty for using the systems locale. Default: "US".
+* "office.hive.datePattern" (as of 1.2.0) - overrides "office.hive.dateFormat" - describes a date pattern according to the pattern in [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) - you can define any pattern that dates have
+* "office.hive.dateTimeLocale" (as of 1.2.0) describes the date/time format to interpret dates using the [BCP47 notation](https://tools.ietf.org/html/bcp47). Leave it empty for using the systems locale. Default: "US".
+* "office.hive.dateTimePattern" (as of 1.2.0) - overrides "office.hive.dateTimeFormat" - describes a date/time pattern according to the pattern in [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) - you can define any pattern that date/time have. Defaults to [java.sql.Timestamp](https://docs.oracle.com/javase/8/docs/api/java/sql/Timestamp.html), if not specified
 * "office.hive.decimalFormat" describes the decimal format to interpret decimal numbers using the [BCP47 notation](https://tools.ietf.org/html/bcp47). Leave it empty for using the systems locale. Default: "".
 * "office.hive.write.header". Writes the column names of the Hive table as the first row of an Excel. Default: false
 * "office.hive.write.defaultSheetName". Default sheetname to which to write data. Default: "Sheet1".
