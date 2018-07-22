@@ -88,9 +88,9 @@ Please note that you need to import the root and other certificates as part of t
 Note that signature verification requires to read the full file and thus might have performance implications.
 
 Please note that you will need to add the following dependencies to your application to use this option:
-* org.bouncycastle:bcprov-ext-jdk15on:1.58
-* org.bouncycastle:bcpkix-jdk15on:1.58
-* org.apache.santuario:xmlsec:2.1.0
+* org.bouncycastle:bcprov-ext-jdk15on:1.60
+* org.bouncycastle:bcpkix-jdk15on:1.60
+* org.apache.santuario:xmlsec:2.1.2
 
 ### Definition of Date, Date/Time and Decimal formats for SimpleMode
 Some Big Data platform components of HadoopOffice, such as Flink, Hive and Spark have special configurations to automatically convert Excel data into Flink/Spark/Hive datatypes to use them natively with those platforms. However, to interpret textual data in Excel in these cases, a Date, Date/Time and decimal format need to be provided to do this correctly. This can be done by passing the following options (or set them directly in HadoopOfficeReadConfiguration) as of version 1.2.0:
@@ -172,9 +172,9 @@ Important: Creating a signature in low footprint mode, but also in normal mode r
 Please ask your security expert on how to create a secure keystore with a good private key/certificate for signing. Additionally, please ask for a secure hash algorithm, e.g. use as a minimum SHA256, because SHA1/MD5 have been broken.
 
 Please note that you will need to add the following dependencies to your application to use this option:
-* org.bouncycastle:bcprov-ext-jdk15on:1.58
-* org.bouncycastle:bcpkix-jdk15on:1.58
-* org.apache.santuario:xmlsec:2.1.0
+* org.bouncycastle:bcprov-ext-jdk15on:1.60
+* org.bouncycastle:bcpkix-jdk15on:1.60
+* org.apache.santuario:xmlsec:2.1.2
 
 Creating a signature requires local temporary space and may have impact on performance.
 
