@@ -48,6 +48,18 @@ You may optionally skip some rows of the first sheet or for all sheets. Furtherm
 * hadoopoffice.read.sheet.skiplines.num: number of rows to be skipped of the first Excel sheet. Default: 0. Note: this applies before reading the header. E.g. if the header row is in the 5th line then you can skip the previous 4 lines.
 * hadoopoffice.read.sheet.skiplines.allsheets: skip  number of rows configured using the previous option in all sheets.
 
+You can also change the header names according to regular expressions (as of 1.2.0). This can be useful if your tool (e.g. the Big Data platform, such as Flink or Spark) do not support certain characters in the column name
+* hadoopoffice.read.header.column.names.regex: Regular expression that is supposed to be replaced by the text in the following option
+* hadoopoffice.read.header.column.names.replace: Text to replace all (!) occurrences of the text matching the regular expression
+
+Example to replace all occurences of . in the column name with an empty String:
+* hadoopoffice.read.header.column.names.regex = "."
+* hadoopoffice.read.header.column.names.replace = ""
+
+
+
+More information about regular expressions in Java can be found here: http://www.vogella.com/tutorials/JavaRegularExpressions/article.html
+
 ### Security: Encryption
 Please also think about hard disk encryption to avoid leakage of decrypted temporary files.
 
