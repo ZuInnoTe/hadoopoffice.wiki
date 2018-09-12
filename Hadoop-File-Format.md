@@ -176,8 +176,9 @@ You simply configure by using the following options:
 * hadoopoffice.write.security.sign.keystore.file: file where the private key and certificate are stored for signing. Can be a local file or on HDFS
 * hadoopoffice.write.security.sign.hash.algorithm: hash algorithm to be used for the signature. See corresponding writer documentation for supported hash algorithms.
 * hadoopoffice.write.security.sign.keystore.type: format of the keystore file. Default: PKCS12
-hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
-hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
+* hadoopoffice.write.security.sign.keystore.password: passphrase to access the private key stored in the keystore file
+* hadoopoffice.write.security.sign.keystore.alias: alias under which the private key can be found in the keystore file
+* hadoopoffice.write.security.sign.ignoreLineBreaks (as of 1.2.0): if set to true then the Java system property (!) org.apache.xml.security.ignoreLineBreaks is set to true. Note: This affects the full JVM on which the code runs and thus may impact other processes running on it. This is needed, because otherwise XMLSec would introduce linebreask into signatures > 64 byte (e.g. SHA512) and this is not understood by office (an exception is thrown in this case when writing a file). If false this option is not touched. Default: true.
 
 Important: Creating a signature in low footprint mode, but also in normal mode requires local temporary storage for the file. It is crucial that you configure correctly access to the tmp folder only for the user executing the job. This depends on your operating system (e.g. /tmp is by default writable for everyone, which is a security issue) and you should consult your security expert for this. The location of the tmp folder can additionally be modified by setting the global property: java.io.tmpdir
 
