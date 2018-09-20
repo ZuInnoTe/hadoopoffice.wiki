@@ -24,6 +24,9 @@ After the build you will find the Serde in ./build/libs/hadoopoffice-hiveserde-1
 It is assumed that you have build hadoopoffice-fileformat-1.2.0.jar 
 Alternatively you can download both from the [release page](https://github.com/ZuInnoTe/hadoopoffice/releases).
 
+
+You also need to replace the outdated commons-compress library of your Hive installation with at least version 1.18, which an be found [here](https://search.maven.org/search?q=a:commons-compress). 
+
 You need to put it into a local directory (e.g. /tmp/hadoopoffice-hiveserde-1.2.0.jar) together with the following dependencies described in this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql).
 
 Then you need to start Hive and use the command add jar to make them available to your users, see this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql). Note the order in which you add them to Hive matters!
