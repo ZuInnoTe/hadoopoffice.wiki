@@ -9,15 +9,17 @@ The following Hive Serde is available
 Note that the [[Hadoop File Format]] and Hive Serde [are available on Maven Central](http://search.maven.org/#search%7Cga%7C1%7Chadoopoffice) and you do not need to build and publish it to a local Maven anymore to use it. Furthermore, they are available from the [releases page](https://github.com/ZuInnoTe/hadoopoffice/releases).
 
 Execute 
-
+```
 git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
-
+```
 You can build the application by changing to the directory hadoopoffice/hiveserde and using the following command:
-
+```
 ../gradlew clean build
-
+```
 Optionally you can publish it locally if you modify it.
+```
 ../gradlew publishToMavenLocal
+````
 
 # Deploy
 After the build you will find the Serde in ./build/libs/hadoopoffice-hiveserde-1.2.0.jar
