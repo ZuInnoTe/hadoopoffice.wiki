@@ -28,7 +28,7 @@ You can build the application by changing to the directory hadoopoffice/examples
 
 Make sure that the output directory is clean:
 ```
-hadoop fs -rm -R /user/office/output
+hadoop fs -rm -r /user/office/output
 ```
 Execute the following command
 ```
