@@ -2,9 +2,9 @@ This is a Flink application demonstrating some of the capabilities of the hadoop
 
 # Getting an example Excel
 You can create yourself an Excel file in LibreOffice or Microsoft Excel. Alternatively, you can download an Excel file that is used for unit testing of hadoopoffice library by executing the following command:
-
+```
 wget --no-check-certificate https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/scala-flinkts-excel/src/it/resources/testsimple.xlsx?raw=true
-
+```
 You can put it on your HDFS cluster by executing the following commands:
 ```
 hadoop fs -mkdir -p /user/flink/office/excel/input
@@ -18,16 +18,18 @@ After it has been copied you are ready to use the example.
 Note the HadoopOffice library and the Flink TableSource/TableSink is available on [Maven Central](http://search.maven.org/#search|ga|1|hadoopoffice).
 
 Execute 
-
+```
 git clone https://github.com/ZuInnoTe/hadoopoffice.git hadoopoffice
-
+```
 You can build the application by changing to the directory hadoopoffice/examples/scala-flinkts-excel and using the following command:
-
-sbt clean +it:test +assembly
-
+```
+sbt +clean +it:test +assembly
+```
 # Running the example
 Make sure that the output directory is empty:
+```
 hadoop fs -rm -R /user/flink/office/excel/output
+```
 
 Execute the following command:
 
@@ -36,8 +38,9 @@ flink run example-ho-flink-ts-scala-excel.jar --input hdfs://localhost:8020/user
 ```
 
 After the job finished you can download the Excel file and view it in LibreOffice, Excel or any other spreadsheet tool.
-
+```
 hadoop fs -copyToLocal /user/flink/office/excel/output/output.xlsx      
+```
 
 # Other features
 Find [here](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format) further configuration options of the HadoopOffice library, such as encryption, decryption, locale, meta data filter, linked workbooks and filtering by sheets.
