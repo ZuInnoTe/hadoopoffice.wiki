@@ -23,12 +23,12 @@ Optionally you can publish it locally if you modify it.
 
 # Deploy
 After the build you will find the Serde in ./build/libs/hadoopoffice-hiveserde-1.2.0.jar
-It is assumed that you have build hadoopoffice-fileformat-1.2.0.jar 
-Alternatively you can download both from the [release page](https://github.com/ZuInnoTe/hadoopoffice/releases).
+It is a so-called uber-jar containing most of the important dependencies, among others the hadoopoffice-fileformat. 
+Alternatively you can download it from the [release page](https://github.com/ZuInnoTe/hadoopoffice/releases).
 
 You need to put it into a local directory (e.g. /tmp/hadoopoffice-hiveserde-1.2.0.jar) together with the following dependencies described in this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql).
 
-Then you need to start Hive and use the command add jar to make them available to your users, see this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql). Note the order in which you add them to Hive matters!
+Then you need to start Hive client or Beeline and use the command add jar to make them available to your users, see this [file](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/main/resources/hive-deploy.sql). Note the order in which you add them to Hive matters!
 
 You can configure them alternatively using the [option hive.aux.jars.path](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Configuration). In this way they are automatically added during startup.
 # Options
