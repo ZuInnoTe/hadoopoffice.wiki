@@ -118,6 +118,8 @@ Some Big Data platform components of HadoopOffice, such as Flink, Hive and Spark
 * hadoopoffice.read.simple.decimalFormat: applies only to HadoopOffice components that use the Converter to convert SpreadSheetCellDAOs into simple Java objects. Describes the decimal format to interpret decimal numbers using the BCP47 notation. Leave it empty for using the systems locale. Default: "".
 * hadoopoffice.read.ignoreSpeadSheetNumberFormatting (since 1.2.1): Excel allows to introduce format for numbering for representation purposes (e.g. scientific notation). This may alter the number that it is less exact, which may cause issues when using Excel as a data exchange format (in this case we recommend to fix the formatting in the underlying Excel file in any case). You should set this option to false if you format special numbers (e.g. phone numbers). True if Excel number formatting should be ignored, false if not. Technically it is based on the [emulateCSV option of the DataFormatter](https://poi.apache.org/apidocs/dev/org/apache/poi/ss/usermodel/DataFormatter.html#DataFormatter-java.util.Locale-boolean-) in Apache POI. Default: false
 
+Note: Very large numbers are automatically rounded by Excel: For example: 123456789101112000001 is automatically rounded to 1,23457E+20. If you want to avoid this then you need to format very large numbers in Excel as Text and HadoopOffice automatically recognizes this as well as uses the appropriate DataType (BigDecimal) in case of conversions.
+
 ## Writing
 The following configuration options for writing exist.
 ### General 
