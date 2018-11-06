@@ -34,7 +34,7 @@ The following configuration options for reading exist.
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
 
 ### Low footprint mode
-Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we introduced in version 1.0.4 the low footprint mode that allows reading of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI event API (see also [[Limitations of reading Excel files in low footprint mode]]. The following configuration options exist:
+Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we introduced in version 1.0.4 the low footprint mode that allows reading of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI event API (see also [[Limitations of reading Excel files in low footprint mode]]). The following configuration options exist:
 * "hadoopoffice.read.lowFootprint". True if low footprint reading should be used. False, if not. Default false
 
 As of version 1.2.0 you have the following options:
