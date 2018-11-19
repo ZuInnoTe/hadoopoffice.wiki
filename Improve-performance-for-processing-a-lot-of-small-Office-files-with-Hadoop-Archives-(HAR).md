@@ -4,4 +4,4 @@ The files within a Hadoop Archive can be accessed transparently by any Hadoop ap
 
 Instead of providing the HDFS URL, such as hdfs:/user/office/, you need simply to provide a HAR URL har:/user/office/MyOfficeDocuments.har/
 
-An alternative in the future will be the [Hadoop Ozone](https://cwiki.apache.org/confluence/display/HADOOP/Hadoop+Distributed+Storage+Layer+and+Applications).
+An alternative in the future will be the [Hadoop Ozone](https://cwiki.apache.org/confluence/display/HADOOP/Ozone+Contributor+Guide).
