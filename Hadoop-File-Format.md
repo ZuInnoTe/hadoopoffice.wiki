@@ -32,6 +32,7 @@ The following configuration options for reading exist.
 * "hadoopoffice.read.locale.bcp47". Locale (in [BCP47](https://tools.ietf.org/html/bcp47) format) of the document to be used for evaluating fields (e.g. numeric or date fields). Default "", which means that the system locale is used.
 * "hadoopoffice.read.linkedworkbooks". True if linked workbooks should be read. False if not. Note: linked workbooks must be in the same folder as the main document. Default: false
 * "hadoopoffice.read.ignoremissinglinkedworkbooks". True if missing linked workbooks should be ignored. Values are read from the cache of the main document, if exists. False if missing linked workbooks should not be ignored. Default: false
+* hadoopoffice.read.linkedworkbooks.location (as of 1.2.3): location of linked workbooks (only one folder where all of them are located). If set to empty String then the same folder as the main excel file is used. Default: set to empty String
 
 ### Low footprint mode
 Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we introduced in version 1.0.4 the low footprint mode that allows reading of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI event API (see also [[Limitations of reading Excel files in low footprint mode]]). The following configuration options exist:
