@@ -134,6 +134,9 @@ The following configuration options for writing exist.
 * "hadoopoffice.write.comment.width": Default comment width (in columns)
 * "hadoopoffice.write.comment.height": Default comment height (in rows)
 
+## Header
+If your Big Data platform has meta information about the header then you can instruct it to write those information into the first row of an Excel file by applying the option:
+* "hadoopoffice.write.header.write": true, if meta data should be written in the first row, false if not. Default: false
 
 ### Low footprint mode
 Spreadsheet files consume a lot of memory and CPU when writing them. Hence, we introduced in version 1.0.4 the low footprint mode that allows writing of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI SXSSF api. Only new Excel files (.xlsx) are supported in this mode. Formulas can be inserted, but will not be evaluated during writing. The following options exist:
