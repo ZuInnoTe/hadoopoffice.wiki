@@ -35,7 +35,7 @@ The following configuration options for reading exist.
 
 ### Low footprint mode
 Spreadsheet files consume a lot of memory and CPU when reading them. Hence, we introduced in version 1.0.4 the low footprint mode that allows reading of spreadsheet files with a low CPU and memory footprint. For Excel this is based on the Apache POI event API (see also [[Limitations of reading Excel files in low footprint mode]]). The following configuration options exist:
-* "hadoopoffice.read.lowFootprint". True if low footprint reading should be used. False, if not. Default false
+* "hadoopoffice.read.lowFootprint". true if low footprint reading should be used. False, if not. Default false
 
 As of version 1.2.0 you have the following options:
 * hadoopoffice.read.lowFootprint.parser: Only valid for Excel files in new Excel format. Can be either SAX (as it is implemented in version previous to 1.2.0) or STAX (improved more memory efficient parser). SAX is generally consuming a lot of memory in the case the Excel contains a lot of unique strings (due to a design mistake of the Excel format - it is not an implementation error) - even for small Excel files (that are compressed, eg a 50 MB .xlsx can easily consume several gigabytes of memory). Stax is much more memory-efficient in case of a lot of unique entries, but can be also slower to process. For encrypted files we recommend to use SAX and not Stax, because the encryption makes it difficult to randomly scan a file for entries in the unqiue string table. Default: StAX
