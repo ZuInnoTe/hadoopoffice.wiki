@@ -68,8 +68,8 @@ use excel;
 Afterwards, you create an external table representing an Excel data stored in /user/office/files
 
 Contrary to the normal Excel Serde each row in this Serde describes one cell in Excel, ie the table has 5 columns: formattedValue, comment, formula, address, sheetName
-(see: 
-https://github.com/ZuInnoTe/hadoopoffice/blob/master/fileformat/src/main/java/org/zuinnote/hadoop/office/format/common/dao/SpreadSheetCellDAO.java)
+(see [here](https://github.com/ZuInnoTe/hadoopoffice/blob/master/fileformat/src/main/java/org/zuinnote/hadoop/office/format/common/dao/SpreadSheetCellDAO.java)).
+
 Note you can specify all [options](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#configure) of the HadoopOffice library. 
 ```
 create external table ExcelDAOTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.daoserde.ExcelSpreadSheetCellDAOSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelCellFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.excel.hive.outputformat.HiveExcelCellFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
@@ -89,3 +89,6 @@ You can display the first 10 cells as follows:
 ```
 select * from ExcelTable LIMIT 10;
 ```
+
+
+You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-exceldao.sql) in the example folder.
