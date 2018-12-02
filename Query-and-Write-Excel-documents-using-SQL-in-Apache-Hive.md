@@ -90,5 +90,14 @@ You can display the first 10 cells as follows:
 select * from ExcelTable LIMIT 10;
 ```
 
+You can create a new Excel file by using [CTAS](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL#LanguageManualDDL-CreateTableAsSelect(CTAS)):
+```
+create  table ExcelDAOOut ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.daoserde.ExcelSpreadSheetCellDAOSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelCellFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.excel.hive.outputformat.HiveExcelCellFileOutputFormat' LOCATION '/user/office/output' TBLPROPERTIES("hadoopoffice.write.mimeType"="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE")
+AS 
+select * from ExcelDAOTable;
+```
+
+In this example the source data is coming from ExcelDAOTable (defined above). Please note that the ExcelDAOTable has 5 columns of type String where each row correspond to one cell in Excel, e.g. it has the columns formattedValue,comment,formula,address, sheetName. You can select from any table that returns 5 string columns corresponding to the information in an Excel cell.
+
 
 You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-exceldao.sql) in the example folder.
