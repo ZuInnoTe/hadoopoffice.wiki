@@ -97,7 +97,7 @@ AS
 select * from ExcelDAOTable;
 ```
 
-In this example the source data is coming from ExcelDAOTable (defined above). Please note that the ExcelDAOTable has 5 columns of type String where each row correspond to one cell in Excel, e.g. it has the columns formattedValue,comment,formula,address, sheetName. You can select from any table that returns 5 string columns corresponding to the information in an Excel cell.
+In this example the source data is coming from ExcelDAOTable (defined above). Please note that the ExcelDAOTable has 5 columns of type String where each row correspond to one cell in Excel, e.g. it has the columns formattedValue,comment,formula,address, sheetName. You can select from any table that returns 5 string columns corresponding to the information in an Excel cell. This means you can also use data from non-Excel tables to be written to the Excel.
 
 
 You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-exceldao.sql) in the example folder.
