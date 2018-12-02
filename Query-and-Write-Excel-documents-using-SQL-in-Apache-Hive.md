@@ -1,11 +1,14 @@
 # Prerequisite
 
-You have deployed the [[Hive Serde]].
+You have deployed the [[Hive Serde]]. As described there two SerDe exists:
+* One to represent the data in the Excel sheet as primitive data types, e.g. string, decimal, boolean, date etc. (ExcelSerde)
+* One to represent the cells in the Excel sheet (as of version 1.2.3). Each Hive row corresponds to a cell in Excel according to five columns (formattedValue, comment, formula, address, sheetName) (ExcelSpreadSheetCellDAOSerde)
 
-Optionally you can put the file [testsimple.xlsx](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) on HDFS in the folder /user/office/files.
+Optionally you can put the file [testsimple.xlsx](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/testsimple.xlsx?raw=true) for the ExcelSerde or the file [excel2013test.xlsx](https://github.com/ZuInnoTe/hadoopoffice/blob/master/hiveserde/src/test/resources/testdata/excel2013test.xlsx?raw=true) for the ExcelSpreadSheetCellDAOSerde on HDFS in the folder /user/office/files.
+
 However, you can try it out with any of your files by adapting the commands below.
 
-# Usage
+# Usage (ExcelSerde)
 You can create any database in Hive:
 ```
 create database excel;
@@ -50,3 +53,39 @@ select * from ExcelTable;
 In this example the source data is coming from ExcelTable (defined above) and the first row contains the header names in Hive. Note that we explicitly specify the decimalFormat to be German (DE), because this is the case for the source table.
 
 You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-excel.sql) in the example folder.
+
+# Usage (ExcelSpreadSheetCellDAOSerde)
+You can create any database in Hive:
+```
+create database excel;
+```
+You can then create a table containing Excel data as follows:
+
+```
+use excel;
+```
+
+Afterwards, you create an external table representing an Excel data stored in /user/office/files
+
+Contrary to the normal Excel Serde each row in this Serde describes one cell in Excel, ie the table has 5 columns: formattedValue, comment, formula, address, sheetName
+(see: 
+https://github.com/ZuInnoTe/hadoopoffice/blob/master/fileformat/src/main/java/org/zuinnote/hadoop/office/format/common/dao/SpreadSheetCellDAO.java)
+Note you can specify all [options](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#configure) of the HadoopOffice library. 
+```
+create external table ExcelDAOTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.daoserde.ExcelSpreadSheetCellDAOSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelCellFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.excel.hive.outputformat.HiveExcelCellFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
+```
+
+You can display the schema as follows
+```
+describe ExcelTable;
+```
+You can display the number of rows (corresponding to the total number of cells in the Excel!)
+
+```
+select count(*) from ExcelTable;
+```
+
+You can display the first 10 cells as follows:
+```
+select * from ExcelTable LIMIT 10;
+```
