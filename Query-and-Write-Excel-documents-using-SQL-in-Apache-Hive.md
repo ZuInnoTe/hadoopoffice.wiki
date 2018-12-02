@@ -54,7 +54,7 @@ In this example the source data is coming from ExcelTable (defined above) and th
 
 You can find [more examples](https://github.com/ZuInnoTe/hadoopoffice/blob/master/examples/hive-excel/hive-excel.sql) in the example folder.
 
-# Usage (ExcelSpreadSheetCellDAOSerde)
+# Usage (ExcelSpreadSheetCellDAOSerde, as of release 1.2.3)
 You can create any database in Hive:
 ```
 create database excel;
