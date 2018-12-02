@@ -77,17 +77,17 @@ create external table ExcelDAOTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.
 
 You can display the schema as follows
 ```
-describe ExcelTable;
+describe ExcelDAOTable;
 ```
 You can display the number of rows (corresponding to the total number of cells in the Excel!)
 
 ```
-select count(*) from ExcelTable;
+select count(*) from ExcelDAOTable;
 ```
 
 You can display the first 10 cells as follows:
 ```
-select * from ExcelTable LIMIT 10;
+select * from ExcelDAOTable LIMIT 10;
 ```
 
 You can create a new Excel file by using [CTAS](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL#LanguageManualDDL-CreateTableAsSelect(CTAS)):
