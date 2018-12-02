@@ -4,6 +4,8 @@ The following TableSources/TableSinks are provided:
 * ExcelFlinkTableSource - to read an Excel file into a Flink table that can be queried using SQL
 * ExcelFlinkTableSink - to write an Excel from a Flink Table
 
+The Table Source is available for Scala 2.11 and Flink 1.3+ and for Scala 2.12 (starting with Flink 1.7 and HadoopOffice 1.2.3).
+
 # Build
 Note this Flink TableSource/TableSink [is available on Maven Central](http://search.maven.org/#search%7Cga%7C1%7Chadoopoffice) and you do not need to build and publish it to a local Maven anymore to use it. The Flink TableSource/TableSink is based on the [[Flink DataSource DataSink]] provided by the HadoopOfficeLibrary.
 
