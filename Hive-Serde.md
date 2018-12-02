@@ -1,8 +1,9 @@
 This Hive Serde is used to represent office documents, such as MS Excel, as rows in Hive Tables. These tables can then be joined with other tables containing other relevant information. It can be also used to convert Excel files in more memory and CPU efficient formats, such as Apache ORC or Apache Parquet. It is based on the [HadoopOffice library](https://github.com/ZuInnoTe/hadoopoffice/wiki) and thus supports all [its features](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format), such as encryption, linked workbooks, digital signature, metadata, low footprint etc. It is available since version 1.1.0. The latest version of the Hive Serde is tested with Hive 2.x, but it should also work with Hive 1.x and Hive 3.x.
 
-The following Hive Serde is available
+The following Hive Serde are available
 * Excel
-  * ExcelSerde: Represent old and new Excel files (.xls, .xlsx) as tables in Hive. You can use it to read/write Excel data.
+  * ExcelSerde: Represent old and new Excel files (.xls, .xlsx) as tables in Hive using Hive primitive datatypes (string, decimal, boolean, date, timestamp etc.). You can use it to read/write Excel data.
+  * ExcelSpreadSheetCellDAOSerde: Represent cells of old and new Excel files (.xls, .xlsx) as tables. The table columns describe the attributes formattedValue, comment, formula, address, sheet name. Each row correspond to one cell in the Excel spreadsheet. You can easily filter by address, sheet name etc. 
 
 
 # Build 
