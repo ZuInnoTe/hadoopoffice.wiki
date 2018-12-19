@@ -24,7 +24,7 @@ Afterwards you need to define a schema of your Excelfile (note only primitive da
 ```
 create external table ExcelTable(decimalsc1 decimal(3,2), booleancolumn boolean, datecolumn date, stringcolumn string, decimalp8sc3 decimal(8,3), bytecolumn tinyint, shortcolumn smallint, intcolumn int, longcolumn bigint) ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.serde.ExcelSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.excel.hive.outputformat.HiveExcelRowFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("hadoopoffice.read.simple.decimalFormat"="DE","hadoopoffice.read.header.read"="true", "hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
 ```
-As you can see options are defined in the TBLPROPERTIES
+As you can see [options](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#configure) are defined in the TBLPROPERTIES
 
 You can then execute some commands on the table:
 
@@ -74,6 +74,7 @@ Note you can specify all [options](https://github.com/ZuInnoTe/hadoopoffice/wiki
 ```
 create external table ExcelDAOTable ROW FORMAT SERDE 'org.zuinnote.hadoop.excel.hive.daoserde.ExcelSpreadSheetCellDAOSerde' STORED AS INPUTFORMAT 'org.zuinnote.hadoop.office.format.mapred.ExcelCellFileInputFormat' OUTPUTFORMAT 'org.zuinnote.hadoop.excel.hive.outputformat.HiveExcelCellFileOutputFormat' LOCATION '/user/office/files' TBLPROPERTIES("hadoopoffice.read.locale.bcp47"="DE","hadoopoffice.write.locale.bcp47"="DE");
 ```
+As you can see [options](https://github.com/ZuInnoTe/hadoopoffice/wiki/Hadoop-File-Format#configure) are defined in the TBLPROPERTIES
 
 You can display the schema as follows
 ```
