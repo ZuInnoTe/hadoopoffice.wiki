@@ -10,11 +10,12 @@ It contains the following components:
 * [[Hive Serde]] to use [Hive](https://hive.apache.org/) and SQL queries to read/write Office documents from files in HDFS (or any other supported filesystem)
   * [JUnit5 test results](https://zuinnote.github.io/hadoopoffice/tests/hiveserde/tests-latest/test/index.html)
   * [Latest Javadocs](https://zuinnote.github.io/hadoopoffice/javadoc/hiveserde/javadoc-latest/javadoc/)
-* [[Flink TableSource/TableSink]] to use the [Table API](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/table/tableApi.html) of Apache Flink to read/write Office documents using SQL (recommended for most of the Flink applications) 
+
 * [[Flink DataSource/DataSink]] to use [Apache Flink](https://flink.apache.org/) to read/write Office documents (recommended if you want to have more control, e.g. defining formulas in spreadsheets, comments etc.)
   * [JUnit5 test results](https://zuinnote.github.io/hadoopoffice/tests/flinkds/tests-latest/test/index.html)
   * [Latest Javadocs](https://zuinnote.github.io/hadoopoffice/javadoc/flinkds/javadoc-latest/javadoc/)
 * [Spark Datasource](https://github.com/ZuInnoTe/spark-hadoopoffice-ds/) to use (read/write) the HadoopOffice library via the Spark DataSource API
+* **DEPRECATED** [[Flink TableSource/TableSink]] to use the [Table API](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/table/tableApi.html) of Apache Flink to read/write Office documents using SQL
 
 Supported formats:
 * MS Excel (*.xls, *.xlsx) based on parsers and writers of [Apache POI](https://poi.apache.org/)
