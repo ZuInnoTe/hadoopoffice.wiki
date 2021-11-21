@@ -1,3 +1,5 @@
+**THIS IS DEPRECATED DUE TO LACK OF SUPPORT OF THE TABLE API IN NEWER FLINK VERSIONS. SUPPORTED UP TO FLINK 1.10.x**
+
 The Flink TableSource/Table Sink uses the [Table API](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/table/tableApi.html) of [Apache Flink](https://flink.apache.org). to read/write Office documents, such as MS Excel, using SQL (recommended for most of the Flink applications). It supports all features of the HadoopOffice library, such as encryption, signing, linked workbooks, templates or low footprint mode.
 
 The following TableSources/TableSinks are provided:
